@@ -1934,21 +1934,218 @@ h3 {
   font-size: 70px;
 }
 
-.ai-options {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+/* ---------- AI teacher ---------- */
+
+.teacher-head {
+  display: flex;
+  align-items: center;
   gap: var(--space-3);
-  max-width: 570px;
-  margin: 0 auto var(--space-5);
+  margin-bottom: var(--space-4);
+  text-align: left;
 }
 
-.ai-options button {
+.teacher-head h1 {
+  margin: 0;
+  font-size: var(--text-lg);
+}
+
+.teacher-head p {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: var(--color-muted);
+}
+
+.teacher-head .back-btn {
+  margin-left: auto;
+}
+
+.teacher-avatar {
+  display: inline-grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  flex: 0 0 auto;
+  border-radius: 50%;
   background: var(--color-sky-blue-soft);
-  border: 1px solid #d9e7fb;
+  font-size: 26px;
+}
+
+.teacher-avatar.small {
+  width: 36px;
+  height: 36px;
+  font-size: 17px;
+}
+
+.teacher-ask {
+  max-width: 520px;
+  margin: 0 auto var(--space-4);
+  color: var(--color-muted);
+}
+
+.teacher-topics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.teacher-topic {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  gap: 4px;
+  justify-items: center;
+  padding: 0 0 var(--space-3);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
-  padding: 17px;
-  color: var(--color-electric-blue-dark);
-  font-weight: 900;
+  background: var(--color-white);
+  box-shadow: var(--shadow-card);
+  font-weight: 800;
+}
+
+.teacher-topic img {
+  width: 100%;
+  height: 96px;
+  object-fit: cover;
+}
+
+.teacher-topic span {
+  margin-top: 8px;
+  font-size: 20px;
+}
+
+.teacher-topic strong {
+  color: var(--color-navy);
+  font-size: 13px;
+}
+
+.teacher-topic:hover img {
+  filter: brightness(1.04);
+}
+
+.teacher-progress {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: var(--space-3);
+}
+
+.teacher-progress span {
+  width: 26px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--color-border);
+}
+
+.teacher-progress span.done {
+  background: var(--color-sunshine-yellow);
+}
+
+.teacher-progress small {
+  margin-left: 8px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  color: var(--color-muted);
+}
+
+.teacher-bubble {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  max-width: 640px;
+  margin: 0 auto var(--space-3);
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-white);
+  box-shadow: var(--shadow-card);
+  text-align: left;
+}
+
+.teacher-bubble p {
+  margin: 0 0 6px;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--color-navy);
+}
+
+.teacher-bubble.feedback.ok {
+  border-color: #bfe6c9;
+  background: #f2fbf4;
+}
+
+.teacher-bubble.feedback.no {
+  border-color: #f7dfb8;
+  background: #fffaf0;
+}
+
+.teacher-hear {
+  display: flex;
+  gap: 6px;
+}
+
+.teacher-choices {
+  display: grid;
+  gap: var(--space-2);
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.teacher-choices button {
+  padding: 15px 18px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-white);
+  color: var(--color-navy);
+  font-size: 15px;
+  font-weight: 800;
+  text-align: left;
+}
+
+.teacher-choices button:hover {
+  background: var(--color-sky-blue-soft);
+}
+
+.teacher-next {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--space-4);
+}
+
+.teacher-finish {
+  max-width: 560px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.teacher-finish h2 {
+  margin: var(--space-3) 0 6px;
+}
+
+.teacher-finish-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  justify-content: center;
+  margin-top: var(--space-4);
+}
+
+.teacher-privacy {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: var(--space-4);
+  font-size: 12px;
+  color: var(--color-muted);
+}
+
+@media (max-width: 860px) {
+  .teacher-topics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 /* ---------- Onboarding ---------- */

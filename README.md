@@ -83,7 +83,18 @@ Most learning apps for this age group are built for fast internet, a tablet and 
 | English / Kiswahili switch | ✅ all 29 lessons translated, English fallback |
 | Online / offline indicator | ✅ live health badge |
 | Kenya lessons → Google Maps | ✅ opens in the default browser |
-| Speaking to the AI teacher | 🚧 Phase 9 |
+| Speaking to the AI teacher | ✅ four scripted, offline conversations with voice |
+
+## The AI teacher
+
+The teacher is a **scripted conversation**, not a generative model. That is a deliberate safety choice for a 4–7 year old: it cannot invent a sentence, ask for personal information, or go off-topic.
+
+- **Four topics** — Greetings, Animals, Counting, Manners — with five questions each, fully bilingual.
+- **The same voice as the lessons** reads every question, with a normal and a slow button, and reads the answer feedback too.
+- **Two prepared answers per question.** A wrong tap gets a gentle correction ("The lion roars. The cow says moo.") instead of a red cross.
+- **Every line is written in [`frontend/src/modules/teacher.js`](frontend/src/modules/teacher.js)** and the tests fail if a question or a correction is missing in either language.
+
+No microphone, no free text, no network call, no profile of the child's answers beyond the local attempt log.
 
 <img src="docs/banners/safety.svg" alt="Child safety first" width="100%" />
 
@@ -231,7 +242,7 @@ Copy `backend/.env.example` to `backend/.env`:
 | 6 | Kenya discovery: 47 counties map, government, sports, airports | ☐ |
 | 7 | World explorer: countries, flags, mountains | ☐ |
 | 8 | Mathematics, shapes, colours, songs, games | ☐ |
-| 9 | AI tutor: voice, moderation, personalisation | ☐ |
+| 9 | AI tutor: voice, moderation, personalisation | ✅ scripted conversations; free-form generation deliberately not used |
 | 10 | Parent dashboard: reports, PIN, limits | ✅ |
 | 11 | Testing: unit, integration, desktop, child-safety | ▶ 20 API/service tests |
 | 12 | Production: installer, documentation, QA | ☐ |

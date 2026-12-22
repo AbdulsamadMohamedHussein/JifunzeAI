@@ -203,7 +203,12 @@ export default function App() {
             )}
 
             {page === AI_TEACHER_PAGE && (
-              <AITeacherPage onNavigate={handleNavigate} onSpeak={handleSpeak} t={t} />
+              <AITeacherPage
+                onNavigate={handleNavigate}
+                onSpeak={handleSpeak}
+                language={language}
+                t={t}
+              />
             )}
 
             {activeModule && (

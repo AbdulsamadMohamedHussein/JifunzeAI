@@ -301,6 +301,24 @@ Status legend: ✅ done · ▶ next · ☐ planned
   "Use soap and water for 20 seconds." — and shows the topic as a small
   uppercase heading.
 
+### AI teacher (done)
+
+- `frontend/src/modules/teacher.js` holds four conversations — Greetings,
+  Animals, Counting, Manners — with five questions each, written in English and
+  Kiswahili. Every question has two prepared answers, one kind correction, and
+  one celebration line.
+- `AITeacherPage` runs the conversation: the teacher speaks each question with
+  the same sentence voice as the lessons (normal and slow), waits for a tap,
+  speaks the feedback, then moves on. A finished conversation shows stars and
+  offers another topic.
+- This is deliberately **not** a language model. A generative teacher could ask
+  a five-year-old for a name, an address or a photo, or answer with something
+  unplanned; a script cannot. No microphone, no free text, no network, no
+  profiling beyond the local attempt log.
+- `backend/test/teacher-dialogue.test.js` imports the script and fails if a
+  topic loses a step, a question or correction is missing in either language, or
+  a question is repeated.
+
 ### Known gaps after Stage F
 
 - Kiswahili lesson text is a first pass written in-house; a native-speaker
