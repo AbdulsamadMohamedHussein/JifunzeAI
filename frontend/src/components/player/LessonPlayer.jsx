@@ -24,7 +24,7 @@ const STEP_LABELS = {
  * The shared lesson experience: discover → listen → practise → challenge →
  * celebrate. Every learning area uses this player; only the content changes.
  */
-export default function LessonPlayer({ lesson, items, category, studentId, speak, onExit, onFinish }) {
+export default function LessonPlayer({ lesson, items, category, studentId, speak, onExit, onFinish, t = () => "" }) {
   const plan = useMemo(
     () => buildLessonPlan({ lesson, items, category }),
     [lesson, items, category]
@@ -77,7 +77,7 @@ export default function LessonPlayer({ lesson, items, category, studentId, speak
               key={entry}
               className={`player-dot ${index === stepIndex ? "active" : ""} ${index < stepIndex ? "done" : ""}`}
             >
-              {STEP_LABELS[entry]}
+              {t(`player.${entry}`) || STEP_LABELS[entry]}
             </span>
           ))}
         </div>

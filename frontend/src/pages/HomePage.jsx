@@ -41,7 +41,8 @@ export default function HomePage({
   searchActive,
   onNavigate,
   onSpeak,
-  onContinue
+  onContinue,
+  t = () => ""
 }) {
   const name = student?.name || "Little Explorer";
   const level = home?.level;
@@ -82,14 +83,14 @@ export default function HomePage({
           <div className="home-hero-actions">
             <button type="button" className="primary-btn" onClick={startLearning}>
               <Play size={16} aria-hidden="true" />
-              {continueLearning ? "Continue learning" : "Start learning"}
+              {continueLearning ? t("home.continue") || "Continue learning" : t("home.start") || "Start learning"}
             </button>
             <button
               type="button"
               className="ghost-btn"
               onClick={() => onNavigate(recommendation?.slug || "pictures")}
             >
-              Try something new
+              {t("home.tryNew") || "Try something new"}
             </button>
           </div>
 
@@ -118,7 +119,7 @@ export default function HomePage({
         <article className="today-card">
           <GoalRing done={lessonsToday} goal={goalLessons} label="today" />
           <div>
-            <h3>{lessonsToday >= goalLessons ? "Goal reached!" : "Today's goal"}</h3>
+            <h3>{lessonsToday >= goalLessons ? "Goal reached!" : t("home.todaysGoal") || "Today's goal"}</h3>
             <p>
               {lessonsToday >= goalLessons
                 ? "Wonderful. One more lesson is a bonus!"
@@ -181,8 +182,8 @@ export default function HomePage({
 
       <div className="section-heading">
         <div>
-          <h2>{searchActive ? "Matching adventures" : "Choose a learning area"}</h2>
-          <p>{searchActive ? "Pick the closest match." : "Every colour is a new adventure."}</p>
+          <h2>{searchActive ? "Matching adventures" : t("home.chooseArea") || "Choose a learning area"}</h2>
+          <p>{searchActive ? "Pick the closest match." : t("home.everyColour") || "Every colour is a new adventure."}</p>
         </div>
       </div>
 

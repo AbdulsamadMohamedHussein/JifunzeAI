@@ -90,7 +90,39 @@ const ITEM_IMAGES = {
   bicycle: "/images/items/bicycle.jpg",
   train: "/images/items/train.jpg",
   aeroplane: "/images/items/aeroplane.jpg",
-  ship: "/images/items/ship.jpg"
+  ship: "/images/items/ship.jpg",
+
+  // Kiswahili labels reuse the same photographs.
+  ngombe: "/images/animals/cow.jpg",
+  mbuzi: "/images/animals/goat.jpg",
+  kondoo: "/images/animals/sheep.jpg",
+  kuku: "/images/animals/chicken.jpg",
+  mbwa: "/images/animals/dog.jpg",
+  paka: "/images/animals/cat.jpg",
+  punda: "/images/animals/donkey.jpg",
+  ngamia: "/images/animals/camel.jpg",
+  nguruwe: "/images/animals/pig.jpg",
+  sungura: "/images/animals/rabbit.jpg",
+  bata: "/images/animals/duck.jpg",
+  farasi: "/images/animals/horse.jpg",
+  simba: "/images/animals/lion.jpg",
+  tembo: "/images/animals/elephant.jpg",
+  twiga: "/images/animals/giraffe.jpg",
+  pundamilia: "/images/animals/zebra.jpg",
+  kifaru: "/images/animals/rhinoceros.jpg",
+  kiboko: "/images/animals/hippopotamus.jpg",
+  duma: "/images/animals/cheetah.jpg",
+  chui: "/images/animals/leopard.jpg",
+  nyati: "/images/animals/buffalo.jpg",
+  tumbili: "/images/animals/monkey.jpg",
+  nyani: "/images/animals/baboon.jpg",
+  nyoka: "/images/animals/snake.jpg",
+  mamba: "/images/animals/crocodile.jpg",
+  ngiri: "/images/animals/warthog.jpg",
+  swala: "/images/animals/gazelle.jpg",
+  mbuni: "/images/animals/ostrich.jpg",
+  heroe: "/images/animals/flamingo.jpg",
+  fisi: "/images/animals/hyena.jpg"
 };
 
 /** Turns "Aeroplane", "Bicycle!" or "Red apple" into a lookup key. */

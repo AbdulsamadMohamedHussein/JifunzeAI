@@ -79,4 +79,35 @@ function getLesson(id) {
   return toLesson(lesson);
 }
 
-module.exports = { listCategories, listLessons, getLesson };
+/**
+ * Lesson content for one lesson in the requested language. Falls back to
+ * English when that language has no translation yet, and reports which
+ * language was actually returned so the interface never pretends.
+ */
+function getLessonContent(id, language = "en") {
+  const lesson = getLesson(id);
+  const safeLanguage = language === "sw" ? "sw" : "en";
+
+  const requested = queryOne(
+    "SELECT payload FROM lesson_content WHERE lesson_id = ? AND language_code = ?",
+    [id, safeLanguage]
+  );
+
+  const fallback = requested
+    ? null
+    : queryOne("SELECT payload FROM lesson_content WHERE lesson_id = ? AND language_code = 'en'", [id]);
+
+  const row = requested || fallback;
+  if (!row) {
+    return { lessonId: id, language: "en", fallback: false, content: null };
+  }
+
+  return {
+    lessonId: id,
+    language: requested ? safeLanguage : "en",
+    fallback: !requested && safeLanguage !== "en",
+    content: JSON.parse(row.payload)
+  };
+}
+
+module.exports = { listCategories, listLessons, getLesson, getLessonContent };

@@ -1,9 +1,9 @@
-export default function ConnectionBadge({ online, checked }) {
+export default function ConnectionBadge({ online, checked, labels = {} }) {
   const state = !checked ? "checking" : online ? "online" : "offline";
   const label = {
-    checking: "Checking…",
-    online: "Ready to learn",
-    offline: "Server offline"
+    checking: labels.checking || "Checking…",
+    online: labels.ready || "Ready to learn",
+    offline: labels.offline || "Server offline"
   }[state];
 
   return (

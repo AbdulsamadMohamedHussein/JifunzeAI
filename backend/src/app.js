@@ -15,8 +15,8 @@ function createApp() {
   app.use(securityHeaders);
   app.use(cors({
     origin: env.allowedOrigins,
-    methods: ["GET", "POST"],
-    allowedHeaders: ["Content-Type"],
+    methods: ["GET", "POST", "PUT"],
+    allowedHeaders: ["Content-Type", "x-parent-token"],
     maxAge: 600
   }));
   app.use(express.json({ limit: "64kb" }));

@@ -1,0 +1,238 @@
+{
+  "animals": {
+    "groups": [
+      {
+        "title": "Domestic animals",
+        "emoji": "🏠",
+        "description": "Animals that live with people at home or on a farm.",
+        "items": [
+          [
+            "Ng'ombe",
+            "Mnyama wa shambani anayetupa maziwa.",
+            "🐄",
+            "KOW"
+          ],
+          [
+            "Mbuzi",
+            "Mnyama mdogo wa shambani mwenye pembe.",
+            "🐐",
+            "GOHT"
+          ],
+          [
+            "Kondoo",
+            "Mnyama mwenye sufu anayesema mee.",
+            "🐑",
+            "SHEEP"
+          ],
+          [
+            "Kuku",
+            "Ndege wa shambani anayetupa mayai.",
+            "🐔",
+            "CHIK-in"
+          ],
+          [
+            "Mbwa",
+            "Mnyama rafiki anayelinda nyumbani.",
+            "🐕",
+            "DOG"
+          ],
+          [
+            "Paka",
+            "Mnyama laini anayekamata panya.",
+            "🐈",
+            "KAT"
+          ],
+          [
+            "Punda",
+            "Mnyama mwenye nguvu anayebeba mizigo.",
+            "🫏",
+            "DON-kee"
+          ],
+          [
+            "Ngamia",
+            "Mnyama mwenye nundu anayeishi sehemu kame.",
+            "🐪",
+            "KAM-uhl"
+          ],
+          [
+            "Nguruwe",
+            "Mnyama wa shambani mwenye mkia uliopinda.",
+            "🐖",
+            "PIG"
+          ],
+          [
+            "Sungura",
+            "Mnyama mdogo mwenye masikio marefu.",
+            "🐇",
+            "RAB-it"
+          ],
+          [
+            "Bata",
+            "Ndege anayeogelea na kusema kwaa.",
+            "🦆",
+            "DUK"
+          ],
+          [
+            "Farasi",
+            "Mnyama mwepesi anayeweza kupandwa.",
+            "🐎",
+            "HAWS"
+          ]
+        ]
+      },
+      {
+        "title": "Wild animals",
+        "emoji": "🌿",
+        "description": "Animals that live free in the bush, the savannah and the forest.",
+        "items": [
+          [
+            "Simba",
+            "Mfalme wa wanyama.",
+            "🦁",
+            "LY-uhn"
+          ],
+          [
+            "Tembo",
+            "Mnyama mkubwa mwenye mkonga mrefu.",
+            "🐘",
+            "EL-uh-fuhnt"
+          ],
+          [
+            "Twiga",
+            "Ana shingo ndefu sana.",
+            "🦒",
+            "juh-RAFF"
+          ],
+          [
+            "Pundamilia",
+            "Ana mistari myeusi na myeupe.",
+            "🦓",
+            "ZEE-bruh"
+          ],
+          [
+            "Kifaru",
+            "Ana pembe imara puani.",
+            "🦏",
+            "ry-NOSS-uh-rus"
+          ],
+          [
+            "Kiboko",
+            "Mnyama mkubwa anayeishi mtoni.",
+            "🦛",
+            "hip-uh-POT-uh-mus"
+          ],
+          [
+            "Duma",
+            "Mnyama mwepesi kuliko wote ardhini.",
+            "🐆",
+            "CHEE-tuh"
+          ],
+          [
+            "Chui",
+            "Paka mwenye madoadoa anayepanda miti.",
+            "🐆",
+            "LEP-erd"
+          ],
+          [
+            "Nyati",
+            "Mnyama mwenye pembe zilizopinda.",
+            "🐃",
+            "BUFF-uh-loh"
+          ],
+          [
+            "Tumbili",
+            "Anapanda miti na anapenda ndizi.",
+            "🐒",
+            "MUN-kee"
+          ],
+          [
+            "Nyani",
+            "Tumbili mkubwa mwenye uso mrefu.",
+            "🐒",
+            "buh-BOON"
+          ],
+          [
+            "Nyoka",
+            "Anatambaa bila miguu.",
+            "🐍",
+            "SNAYK"
+          ],
+          [
+            "Mamba",
+            "Anajificha mtoni na ana meno makali.",
+            "🐊",
+            "KROK-uh-dyle"
+          ],
+          [
+            "Ngiri",
+            "Nguruwe mwitu mwenye pembe mbili kubwa.",
+            "🐗",
+            "WART-hog"
+          ],
+          [
+            "Swala",
+            "Mnyama mdogo anayeruka kwa kasi.",
+            "🦌",
+            "guh-ZEL"
+          ],
+          [
+            "Mbuni",
+            "Ndege mkubwa zaidi; hukimbia lakini hawezi kuruka.",
+            "🦤",
+            "OS-trich"
+          ],
+          [
+            "Heroe",
+            "Ndege waridi anayesimama majini.",
+            "🦩",
+            "fluh-MING-goh"
+          ],
+          [
+            "Fisi",
+            "Mnyama mwitu mwenye mlio kama kicheko.",
+            "🐺",
+            "hy-EE-nuh"
+          ]
+        ]
+      }
+    ]
+  },
+  "wildlife": [
+    [
+      "Simba",
+      "Mfalme wa wanyama.",
+      "🦁",
+      null
+    ],
+    [
+      "Tembo",
+      "Mnyama mkubwa mwenye mkonga mrefu.",
+      "🐘",
+      null
+    ],
+    [
+      "Twiga",
+      "Ana shingo ndefu sana.",
+      "🦒",
+      null
+    ],
+    [
+      "Pundamilia",
+      "Ana mistari myeusi na myeupe.",
+      "🦓",
+      null
+    ],
+    [
+      "Kifaru",
+      "Ana pembe imara puani.",
+      "🦏",
+      null
+    ],
+    [
+      "Heroe",
+      "Ndege waridi anayesimama majini.",
+      "🦩",
+      null
+    ]
+  ]
+}

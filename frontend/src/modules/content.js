@@ -264,23 +264,34 @@ function isGrouped(entry) {
 }
 
 /**
- * Every lesson is returned as a list of groups so a lesson can be split into
- * sections (domestic animals / wild animals) without changing the pages.
+ * Accepts either a flat item list or a grouped payload (as stored in the
+ * database) and always returns groups, so pages never branch on shape.
  */
-export function getLessonGroups(slug) {
-  const entry = LESSON_CONTENT[slug];
+export function normaliseGroups(entry) {
   if (!entry) return [];
+
+  if (Array.isArray(entry)) {
+    return [{ title: null, emoji: null, description: null, items: entry }];
+  }
 
   if (isGrouped(entry)) {
     return entry.groups.map((group) => ({
       title: group.title || null,
       emoji: group.emoji || null,
       description: group.description || null,
-      items: group.items
+      items: group.items || []
     }));
   }
 
-  return [{ title: null, emoji: null, description: null, items: entry }];
+  return [];
+}
+
+/**
+ * Every lesson is returned as a list of groups so a lesson can be split into
+ * sections (domestic animals / wild animals) without changing the pages.
+ */
+export function getLessonGroups(slug) {
+  return normaliseGroups(LESSON_CONTENT[slug]);
 }
 
 export function getLessonContent(slug) {

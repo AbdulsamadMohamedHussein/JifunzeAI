@@ -71,6 +71,13 @@ JifunzeAI/
 `learning_activities`, `progress`, `achievements`, `student_rewards`,
 `learning_sessions`, `parental_settings`, `ai_interaction_events`.
 
+Later migrations add:
+
+- `002_learning_attempts` — one row per answered question (step, prompt, kind,
+  correct flag, response time). This is what the parent report reads.
+- `003_lesson_content` — `lesson_content(lesson_id, language_code, payload)`, the
+  lesson body per language, seeded from `backend/src/database/content/*.json`.
+
 Design rules enforced in the schema:
 
 - A child is stored as a first name, an age and a level. Nothing else.
@@ -91,11 +98,26 @@ Design rules enforced in the schema:
 | GET | `/api/categories` | Learning areas with lesson counts |
 | GET | `/api/lessons?category=slug` | Lesson list, optionally per area |
 | GET | `/api/lessons/:id` | One lesson |
+| GET | `/api/lessons/:id/content?lang=en\|sw` | Lesson body in a language (falls back to English) |
 | POST | `/api/students` | Create a learner profile (name + age 4–7) |
 | GET | `/api/students/:id` | Read a learner profile |
 | GET | `/api/students/:id/summary` | Stars, completions and recent activity |
+| GET | `/api/students/:id/home` | Level, streak, today's goal and next lesson |
+| POST | `/api/attempts` | Record one answered question from the lesson player |
 | POST | `/api/progress` | Record or repeat a lesson |
 | GET | `/api/progress/:studentId` | Full progress history |
+| GET | `/api/parents/status` | Is a parent PIN set, is the area locked |
+| POST | `/api/parents/pin` | Create the parent PIN (first run only) |
+| PUT | `/api/parents/pin` | Change the PIN (requires a session) |
+| POST | `/api/parents/unlock` | Exchange the PIN for a 30-minute session token |
+| POST | `/api/parents/lock` | Revoke the session token |
+| GET | `/api/parents/overview` | Per-child stars, accuracy, strengths, settings |
+| PUT | `/api/parents/settings/:studentId` | Save screen-time limit and safety toggles |
+
+Parent routes other than `status`, `pin` (POST) and `unlock` require the session
+token in the `x-parent-token` header. Tokens live in memory only, so closing the
+app locks the parent area again. Five wrong PIN attempts cause a 60-second
+lockout (`429`).
 
 Errors always return `{ "error": { "message", "code" } }`. Stack traces stay in
 the local log.
@@ -109,7 +131,7 @@ Status legend: ✅ done · ▶ next · ☐ planned
 | Phase | Scope | Status |
 | --- | --- | --- |
 | 1 | Foundation: architecture, Electron, React, Express, database, branding | ✅ |
-| 2 | UI/UX: child interface polish, parent interface shell, routing, navigation | ▶ |
+| 2 | UI/UX: child interface polish, parent interface shell, routing, navigation | ✅ |
 | 3 | Literacy: alphabet, phonics, word building, reading, spelling | ☐ |
 | 4 | Visual learning: picture dictionary, objects, animals, transport, body | ☐ |
 | 5 | Communication: speaking academy, polite words, conversations | ☐ |
@@ -117,7 +139,7 @@ Status legend: ✅ done · ▶ next · ☐ planned
 | 7 | World explorer: continents, oceans, countries, flags, mountains | ☐ |
 | 8 | Additional academics: mathematics, shapes, colours, stories, songs, games | ☐ |
 | 9 | AI integration: tutor, speech, moderation, personalisation | ☐ |
-| 10 | Parent dashboard: profiles, reports, settings, PIN gate | ☐ |
+| 10 | Parent dashboard: profiles, reports, settings, PIN gate | ✅ |
 | 11 | Security and testing: unit, integration, desktop and child-safety tests | ☐ |
 | 12 | Production: installer, documentation, QA | ☐ |
 
@@ -177,22 +199,60 @@ Status legend: ✅ done · ▶ next · ☐ planned
 - Stars: 1 for finishing, 2 for 60% or more correct, 3 for 90% or more.
 - Every step has speech (normal and slow) and feedback never scolds a child.
 
-### Known gaps after Stage B
+### Stage C — Parent area (done)
 
+- New route `/parents/*` and `services/parentService.js`. The PIN is stored as
+  `scrypt$<salt>$<hash>` (`crypto.scryptSync`), compared with `timingSafeEqual`,
+  and never logged. Five failures lock the area for 60 seconds.
+- Unlock returns a 64-character session token that the client keeps in React
+  state only (no `localStorage`), sent as `x-parent-token`. `POST /parents/lock`
+  revokes it; the token dies with the process, so restarting the app re-locks
+  the parent area.
+- `ParentPage` (`frontend/src/pages/ParentPage.jsx`) has three states: first-run
+  PIN setup, unlock, and the dashboard. The dashboard shows one card per child
+  with stars, completed lessons, this week's minutes, accuracy, "Strengths" and
+  "Needs more practice" chips, plus per-child daily limit, difficulty mode and
+  microphone/AI toggles saved through `PUT /parents/settings/:studentId`.
+- The gear button in the header opens the parent area; "Back to learning"
+  returns the child to the normal app without reloading.
+- CORS now allows `PUT` and the `x-parent-token` header — without this the
+  dashboard silently failed in the browser.
+
+### Stage D — Content in the database and English/Kiswahili (done)
+
+- `lesson_content` (migration `003`) stores each lesson body per language.
+  `scripts/export-content.mjs` writes the English payload out of
+  `frontend/src/modules/content.js`; `scripts/export-content-sw.mjs` writes the
+  Kiswahili payload from a word map. `seed.js` upserts both into the database.
+- `GET /api/lessons/:id/content?lang=sw` returns
+  `{ lessonId, language, fallback, content }`. `fallback: true` means that
+  language is not translated yet and English was served instead.
+- `useLessonContent` fetches that body; if the request fails the page quietly
+  keeps using the bundled content, so a missing server never blanks a lesson.
+- Header has an EN/SW switch persisted in `localStorage`
+  (`jifunzeai.language`), `modules/i18n.js` holds the string table with English
+  fallback, and speech is asked for the matching voice.
+- Kiswahili now covers the two animal lessons (30 animals); `images.js` maps the
+  Kiswahili words to the same photographs. Untranslated lessons show a short
+  notice instead of silently mixing languages.
+
+### Known gaps after Stage D
+
+- Only the animals and wildlife lessons are translated; the remaining 27 lessons
+  still fall back to English.
+- Navigation, home cards and player steps are translated, but some longer
+  sentences and lesson descriptions are still English-only.
 - Some photographs are weak for teaching (the goat is photographed from behind).
   A photography/illustration review is still outstanding.
-- Lesson content is still in `frontend/src/modules/content.js`; moving it into
-  `learning_activities` is Stage D.
-- No tests yet; verification is manual plus short API checks.
+- "Needs more practice" can list an area at 100% when it is the only data point.
+- No automated tests yet; verification is manual plus short API checks.
 
 ### Known gaps to close later
 
 - Brand assets: a real `assets/jifunzeai.ico` (256×256) is required for the
   Windows window icon and installer. The SVG is a placeholder.
 - Real photography for picture lessons (Phase 4). Emoji are placeholders.
-- Lesson content currently lives in `frontend/src/modules/content.js`; Phase 3
-  moves it into `learning_activities` so content can be updated without a build.
-- No automated tests yet; Phase 11 adds them.
+- Automated tests; Phase 11 adds them.
 - Government, sports and airport data (features 36–38) must be fetched from a
   trusted source at release time, never hard-coded permanently.
 

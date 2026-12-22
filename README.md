@@ -60,10 +60,12 @@ Most learning apps for this age group are built for fast internet, a tablet and 
 | Practice paper with tracing guide (Writing, Maths) | ✅ canvas, finger / pen / mouse |
 | Stars, completion and learner summary | ✅ saved locally per learner |
 | Attempt-level records for parent reports | ✅ `learning_attempts` table |
+| Parent area with 4–6 digit PIN | ✅ scrypt hash, 30-minute session |
+| Per-child screen-time limit and safety toggles | ✅ saved in `parental_settings` |
+| English / Kiswahili switch | ✅ animal lessons translated, English fallback |
 | Online / offline indicator | ✅ live health badge |
 | Kenya lessons → Google Maps | ✅ opens in the default browser |
 | Speaking to the AI teacher | 🚧 Phase 9 |
-| Parent dashboard and PIN | 🚧 next stage |
 
 <img src="docs/banners/safety.svg" alt="Child safety first" width="100%" />
 
@@ -87,16 +89,16 @@ JifunzeAI/
 │  │  │  ├─ layout/          AppHeader · AppSidebar · ContentToolbar · AppFooter
 │  │  │  ├─ ui/              LearningCard · ModuleCard · LessonImage · Notice …
 │  │  │  └─ practice/        PracticePaper (tracing canvas)
-│  │  ├─ hooks/              useSpeech · useStudent · useLessons · useBackendStatus
-│  │  ├─ modules/            registry.js · content.js · images.js
-│  │  ├─ pages/              Onboarding · Home · Lesson · AITeacher
+│  │  ├─ hooks/              useSpeech · useStudent · useLessons · useLessonContent · useBackendStatus
+│  │  ├─ modules/            registry.js · content.js · images.js · activities.js · i18n.js
+│  │  ├─ pages/              Onboarding · Home · Lesson · Parent · AITeacher
 │  │  ├─ services/api.js     typed fetch wrapper with timeout + friendly errors
 │  │  └─ styles/             tokens.css · app.css
 │  └─ public/images/         lessons/ · animals/ · items/   (offline photos)
 ├─ backend/                  Express 5 · node:sqlite
 │  └─ src/
 │     ├─ config/             env.js
-│     ├─ database/           connection · migrate · migrations · seed
+│     ├─ database/           connection · migrate · migrations · seed · content/*.json
 │     ├─ routes/ controllers/ services/ validators/ middleware/ utils/
 │     ├─ app.js              express app factory
 │     └─ server.js           migrations → seed → listen → graceful shutdown
@@ -109,9 +111,9 @@ JifunzeAI/
 
 SQLite via Node's built-in `node:sqlite` — no native module, so packaging never needs an ABI rebuild.
 
-`parents` · `languages` · `students` · `lesson_categories` · `lessons` · `learning_activities` · `progress` · `achievements` · `student_rewards` · `learning_sessions` · `parental_settings` · `ai_interaction_events`
+`parents` · `languages` · `students` · `lesson_categories` · `lessons` · `learning_activities` · `progress` · `achievements` · `student_rewards` · `learning_sessions` · `parental_settings` · `ai_interaction_events` · `learning_attempts` · `lesson_content`
 
-`progress` is unique per learner and lesson, so repeating a lesson updates it instead of duplicating rows.
+`progress` is unique per learner and lesson, so repeating a lesson updates it instead of duplicating rows. `lesson_content` holds one row per lesson and language (`en`, `sw`) and is seeded from `backend/src/database/content/`.
 
 ### API
 
@@ -121,14 +123,21 @@ SQLite via Node's built-in `node:sqlite` — no native module, so packaging neve
 | `GET` | `/api/categories` | Learning areas with lesson counts |
 | `GET` | `/api/lessons?category=reading` | Lessons, optionally per area |
 | `GET` | `/api/lessons/:id` | One lesson |
+| `GET` | `/api/lessons/:id/content?lang=sw` | Lesson body per language, English fallback |
 | `POST` | `/api/students` | Create a learner profile |
 | `GET` | `/api/students/:id/home` | Level, streak, today's goal, lesson to continue |
 | `GET` | `/api/students/:id/summary` | Stars, completions, recent activity |
 | `POST` | `/api/progress` | Record or repeat a lesson |
 | `GET` | `/api/progress/:studentId` | Full progress history |
 | `POST` | `/api/attempts` | Record one answer inside the lesson player |
+| `GET` | `/api/parents/status` | Is a PIN set, is the area locked |
+| `POST` | `/api/parents/unlock` | Exchange the PIN for a session token |
+| `GET` | `/api/parents/overview` | Per-child stars, accuracy, strengths, settings |
+| `PUT` | `/api/parents/settings/:studentId` | Save screen-time limit and safety toggles |
 
 Errors always answer `{ "error": { "message", "code" } }`; stack traces stay in the local log.
+
+**Parent session.** The PIN is stored as `scrypt$<salt>$<hash>` and compared in constant time. A correct PIN returns a 64-character token that the client keeps in memory and sends as `x-parent-token`; tokens expire after 30 minutes, die with the process, and are revoked by `POST /api/parents/lock`. Five wrong attempts lock the area for 60 seconds.
 
 ## Quick start
 
@@ -190,7 +199,7 @@ Copy `backend/.env.example` to `backend/.env`:
 | Phase | Scope | Status |
 | --- | --- | --- |
 | 1 | Foundation: architecture, Electron shell, API, database, branding | ✅ |
-| 2 | UI/UX: routing, parent area shell, shared lesson player | ▶ next |
+| 2 | UI/UX: learning home, shared lesson player, parent area | ✅ |
 | 3 | Literacy: alphabet, phonics, word building, reading, spelling | ☐ |
 | 4 | Visual learning: full picture dictionary, human body | ☐ |
 | 5 | Communication: speaking academy, conversations | ☐ |
@@ -198,7 +207,7 @@ Copy `backend/.env.example` to `backend/.env`:
 | 7 | World explorer: countries, flags, mountains | ☐ |
 | 8 | Mathematics, shapes, colours, songs, games | ☐ |
 | 9 | AI tutor: voice, moderation, personalisation | ☐ |
-| 10 | Parent dashboard: reports, PIN, limits | ☐ |
+| 10 | Parent dashboard: reports, PIN, limits | ✅ |
 | 11 | Testing: unit, integration, desktop, child-safety | ☐ |
 | 12 | Production: installer, documentation, QA | ☐ |
 

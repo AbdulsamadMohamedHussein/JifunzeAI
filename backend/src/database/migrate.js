@@ -2,7 +2,8 @@ const { getDatabase, execute, query, transaction } = require("./connection");
 
 const migrations = [
   require("./migrations/001_core_schema"),
-  require("./migrations/002_learning_attempts")
+  require("./migrations/002_learning_attempts"),
+  require("./migrations/003_lesson_content")
 ];
 
 /**

@@ -17,6 +17,14 @@ class HttpError extends Error {
   static conflict(message, code = "CONFLICT") {
     return new HttpError(409, message, code);
   }
+
+  static unauthorized(message = "Please sign in again.", code = "UNAUTHORIZED") {
+    return new HttpError(401, message, code);
+  }
+
+  static locked(message = "Too many attempts. Please wait and try again.", code = "LOCKED") {
+    return new HttpError(429, message, code);
+  }
 }
 
 module.exports = HttpError;

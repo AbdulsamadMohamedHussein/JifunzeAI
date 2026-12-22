@@ -2,7 +2,7 @@ import { ChevronRight } from "lucide-react";
 
 import { AI_TEACHER_PAGE, NAV_ITEMS } from "../../modules/registry";
 
-export default function AppSidebar({ page, onNavigate }) {
+export default function AppSidebar({ page, onNavigate, t = () => "" }) {
   return (
     <aside className="sidebar">
       <div className="side-heading">MY LEARNING</div>
@@ -20,7 +20,7 @@ export default function AppSidebar({ page, onNavigate }) {
             onClick={() => onNavigate(item.id)}
           >
             <Icon size={19} aria-hidden="true" />
-            <span>{item.label}</span>
+            <span>{t(`nav.${item.id}`) || item.label}</span>
             {isActive && <span className="nav-dot" aria-hidden="true" />}
           </button>
         );

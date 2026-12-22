@@ -10,7 +10,7 @@ export class ApiError extends Error {
   }
 }
 
-async function request(path, { method = "GET", body } = {}) {
+async function request(path, { method = "GET", body, token } = {}) {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), TIMEOUT_MS);
 
@@ -18,7 +18,10 @@ async function request(path, { method = "GET", body } = {}) {
     const response = await fetch(`${BASE_URL}${path}`, {
       method,
       signal: controller.signal,
-      headers: body ? { "Content-Type": "application/json" } : undefined,
+      headers: {
+        ...(body ? { "Content-Type": "application/json" } : {}),
+        ...(token ? { "x-parent-token": token } : {})
+      },
       body: body ? JSON.stringify(body) : undefined
     });
 
@@ -48,11 +51,21 @@ export const api = {
   categories: () => request("/categories"),
   lessons: (categorySlug) => request(`/lessons${categorySlug ? `?category=${encodeURIComponent(categorySlug)}` : ""}`),
   lesson: (id) => request(`/lessons/${id}`),
+  lessonContent: (id, language = "en") => request(`/lessons/${id}/content?lang=${encodeURIComponent(language)}`),
   createStudent: (student) => request("/students", { method: "POST", body: student }),
   student: (id) => request(`/students/${id}`),
   studentSummary: (id) => request(`/students/${id}/summary`),
   studentHome: (id) => request(`/students/${id}/home`),
   recordAttempt: (attempt) => request("/attempts", { method: "POST", body: attempt }),
+  parents: {
+    status: () => request("/parents/status"),
+    setPin: (pin) => request("/parents/pin", { method: "POST", body: { pin } }),
+    unlock: (pin) => request("/parents/unlock", { method: "POST", body: { pin } }),
+    lock: (token) => request("/parents/lock", { method: "POST", token }),
+    overview: (token) => request("/parents/overview", { token }),
+    updateSettings: (token, studentId, patch) =>
+      request(`/parents/settings/${studentId}`, { method: "PUT", body: patch, token })
+  },
   recordProgress: (entry) => request("/progress", { method: "POST", body: entry }),
   progress: (studentId) => request(`/progress/${studentId}`)
 };

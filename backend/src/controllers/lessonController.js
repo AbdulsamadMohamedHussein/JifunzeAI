@@ -18,4 +18,10 @@ function getLesson(req, res) {
   res.json(lessonService.getLesson(id));
 }
 
-module.exports = { listCategories, listLessons, getLesson };
+function getLessonContent(req, res) {
+  const id = requireRouteId(req.params.id, { field: "Lesson" });
+  const language = typeof req.query.lang === "string" ? req.query.lang : "en";
+  res.json(lessonService.getLessonContent(id, language));
+}
+
+module.exports = { listCategories, listLessons, getLesson, getLessonContent };

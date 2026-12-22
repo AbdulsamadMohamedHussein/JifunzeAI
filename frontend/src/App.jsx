@@ -13,11 +13,16 @@ import { useLessons } from "./hooks/useLessons";
 import { useSpeech } from "./hooks/useSpeech";
 import { useStudent } from "./hooks/useStudent";
 import { AI_TEACHER_PAGE, HOME_PAGE, MODULES, NAV_ITEMS, getModule } from "./modules/registry";
+import { getStrings } from "./modules/i18n";
 import AITeacherPage from "./pages/AITeacherPage";
 import HomePage from "./pages/HomePage";
 import LessonPage from "./pages/LessonPage";
 import OnboardingPage from "./pages/OnboardingPage";
+import ParentPage from "./pages/ParentPage";
 import { api } from "./services/api";
+
+const PARENT_PAGE = "parent";
+const LANGUAGE_KEY = "jifunzeai.language";
 
 export default function App() {
   const { online, checked } = useBackendStatus();
@@ -31,6 +36,7 @@ export default function App() {
   const [categories, setCategories] = useState([]);
   const [savingProgress, setSavingProgress] = useState(false);
   const [focusLessonId, setFocusLessonId] = useState(null);
+  const [language, setLanguage] = useState(() => localStorage.getItem(LANGUAGE_KEY) || "en");
 
   const activeModule = getModule(page);
   const { lessons, loading, error: lessonError } = useLessons(activeModule?.slug, Boolean(activeModule) && online);
@@ -71,13 +77,18 @@ export default function App() {
 
   const handleSpeak = useCallback(({ label, detail }, options) => {
     const spoken = detail ? `${label}. ${detail}` : label;
-    if (!speak(spoken, options)) {
+    if (!speak(spoken, { language, ...options })) {
       setNotice({
         message: "This device cannot play sounds. Please read the words together with an adult.",
         tone: "warning"
       });
     }
-  }, [speak]);
+  }, [speak, language]);
+
+  const handleLanguage = useCallback((next) => {
+    setLanguage(next);
+    localStorage.setItem(LANGUAGE_KEY, next);
+  }, []);
 
   const handleNavigate = useCallback((target, lessonId = null) => {
     setPage(target);
@@ -123,13 +134,31 @@ export default function App() {
 
   const pageLabel = NAV_ITEMS.find((item) => item.id === page)?.label || "Learning";
   const stars = summary?.stats?.stars ?? 0;
+  const t = getStrings(language);
+
+  if (page === PARENT_PAGE) {
+    return (
+      <div className="app parent-shell">
+        <ParentPage onExit={() => handleNavigate(HOME_PAGE)} />
+      </div>
+    );
+  }
 
   return (
     <div className="app">
-      <AppHeader student={student} stars={stars} online={online} checked={checked} />
+      <AppHeader
+        student={student}
+        stars={stars}
+        online={online}
+        checked={checked}
+        t={t}
+        language={language}
+        onLanguageChange={handleLanguage}
+        onOpenParents={() => handleNavigate(PARENT_PAGE)}
+      />
 
       <div className="layout">
-        <AppSidebar page={page} onNavigate={handleNavigate} />
+        <AppSidebar page={page} onNavigate={handleNavigate} t={t} />
 
         <main className="main-content">
           <ContentToolbar
@@ -165,6 +194,7 @@ export default function App() {
                 onNavigate={handleNavigate}
                 onSpeak={handleSpeak}
                 onContinue={(entry) => handleNavigate(entry.category, entry.lessonId)}
+                t={t}
               />
             )}
 
@@ -181,6 +211,8 @@ export default function App() {
                 completing={savingProgress}
                 studentId={student.id}
                 initialLessonId={focusLessonId}
+                language={language}
+                t={t}
                 onSpeak={handleSpeak}
                 onComplete={handleComplete}
               />

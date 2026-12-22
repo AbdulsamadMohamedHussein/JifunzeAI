@@ -6,8 +6,9 @@ import PracticePaper from "../components/practice/PracticePaper";
 import LearningCard from "../components/ui/LearningCard";
 import LessonImage from "../components/ui/LessonImage";
 import PageIntro from "../components/ui/PageIntro";
-import { getLessonGroups } from "../modules/content";
+import { getLessonGroups, normaliseGroups } from "../modules/content";
 import { getLessonImage, getMapLink } from "../modules/images";
+import { useLessonContent } from "../hooks/useLessonContent";
 
 // Learning areas that need a blank writing sheet next to the lesson cards.
 const PRACTICE_SLUGS = new Set(["writing", "mathematics"]);
@@ -26,11 +27,14 @@ export default function LessonPage({
   onComplete,
   completing,
   studentId,
-  initialLessonId
+  initialLessonId,
+  language = "en",
+  t = () => ""
 }) {
   const [selectedLesson, setSelectedLesson] = useState(null);
   const [guideIndex, setGuideIndex] = useState(0);
   const [playing, setPlaying] = useState(false);
+  const remoteContent = useLessonContent(selectedLesson?.id, language);
 
   useEffect(() => {
     setSelectedLesson(null);
@@ -50,8 +54,13 @@ export default function LessonPage({
 
   if (!module) return null;
 
-  const groups = selectedLesson ? getLessonGroups(selectedLesson.slug) : [];
+  const groups = selectedLesson
+    ? (remoteContent?.content
+        ? normaliseGroups(remoteContent.content)
+        : getLessonGroups(selectedLesson.slug))
+    : [];
   const content = groups.flatMap((group) => group.items);
+  const languageNote = remoteContent?.fallback ? t("content.englishFallback") : "";
   const showPractice = Boolean(selectedLesson) && PRACTICE_SLUGS.has(module.slug);
   const guides = content.length > 0
     ? content.map((item) => item[0])
@@ -68,6 +77,7 @@ export default function LessonPage({
         studentId={studentId}
         speak={(text, options) => onSpeak({ label: text }, options)}
         onExit={() => setPlaying(false)}
+        t={t}
         onFinish={(stars) => {
           setPlaying(false);
           onComplete(selectedLesson, stars);
@@ -89,6 +99,10 @@ export default function LessonPage({
             title={`${selectedLesson.icon} ${selectedLesson.title}`}
             description={selectedLesson.description}
           />
+
+          {languageNote && (
+            <p className="language-note" role="status">{languageNote}</p>
+          )}
 
           <LessonImage
             className="lesson-hero"
@@ -114,7 +128,7 @@ export default function LessonPage({
           </div>
 
           <button type="button" className="primary-btn start-btn" onClick={() => setPlaying(true)}>
-            <Play size={17} aria-hidden="true" /> Start this lesson
+            <Play size={17} aria-hidden="true" /> {t("lesson.start") || "Start this lesson"}
           </button>
 
           {showPractice && (
@@ -175,7 +189,9 @@ export default function LessonPage({
             onClick={() => onComplete(selectedLesson)}
           >
             <Star size={17} aria-hidden="true" />
-            {completing ? "Saving your star…" : "I finished this lesson"}
+            {completing
+              ? "Saving your star…"
+              : t("lesson.finish") || "I finished this lesson"}
           </button>
         </>
       ) : (

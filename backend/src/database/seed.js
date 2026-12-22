@@ -1,5 +1,13 @@
 const { execute, queryOne, transaction } = require("./connection");
 
+const englishContent = require("./content/lessonContent.en.json");
+const swahiliContent = require("./content/lessonContent.sw.json");
+
+const CONTENT_BY_LANGUAGE = {
+  en: englishContent,
+  sw: swahiliContent
+};
+
 const languages = [
   { code: "en", name: "English", isDefault: 1 },
   { code: "sw", name: "Kiswahili", isDefault: 0 }
@@ -82,6 +90,23 @@ function seed() {
          ON CONFLICT(category_id, slug) DO NOTHING`,
         [category.id, slug, title, description, ageMin, ageMax, difficulty, duration, icon, offline]
       );
+    }
+
+    // Lesson content per language. Upserted so content fixes reach an existing
+    // installation without touching a child's progress.
+    for (const [language, catalog] of Object.entries(CONTENT_BY_LANGUAGE)) {
+      for (const [slug, payload] of Object.entries(catalog)) {
+        const lesson = queryOne("SELECT id FROM lessons WHERE slug = ?", [slug]);
+        if (!lesson) continue;
+
+        execute(
+          `INSERT INTO lesson_content (lesson_id, language_code, payload)
+           VALUES (?, ?, ?)
+           ON CONFLICT(lesson_id, language_code)
+           DO UPDATE SET payload = excluded.payload, updated_at = datetime('now')`,
+          [lesson.id, language, JSON.stringify(payload)]
+        );
+      }
     }
   });
 }
