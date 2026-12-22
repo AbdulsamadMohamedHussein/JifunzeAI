@@ -270,6 +270,25 @@ Status legend: ✅ done · ▶ next · ☐ planned
 - "Needs more practice" no longer lists an area at 90% or above, so a single
   perfect answer can no longer appear as a weakness.
 
+### Photo coverage (done)
+
+- Every lesson card now has a real photograph instead of an emoji: alphabet and
+  phonics example words, reading sentences, greetings, polite words,
+  conversations, manners, hygiene, safety, Kenya symbols and counties, tourist
+  places, continents, oceans, country flags, shapes and colours, and story
+  covers. `scripts/fetch-item-photos.mjs` downloads them from Wikipedia's
+  pageimages API into `frontend/public/images/items`, and the sources are listed
+  in `docs/IMAGE_CREDITS.md`.
+- Phrases and sentences are matched by their exact label in `LABEL_PHOTOS`
+  rather than a squeezed key, because a Kiswahili sentence such as
+  "Tunacheza na mpira." cannot be reduced to a reliable single word.
+- Letter tracing, number writing and addition keep their large glyph on the
+  card: a photograph of the letter "A" would teach nothing, so the lesson hero
+  photo carries the real-world context instead.
+- Shapes and colours use real objects a child knows — an orange for a circle, a
+  window for a square, a pyramid for a triangle, a tomato for red, a banana for
+  yellow — instead of flat colour swatches.
+
 ### Known gaps after Stage F
 
 - Kiswahili lesson text is a first pass written in-house; a native-speaker

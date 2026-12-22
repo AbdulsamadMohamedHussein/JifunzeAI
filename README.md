@@ -54,7 +54,7 @@ Most learning apps for this age group are built for fast internet, a tablet and 
 | Nine learning areas, 29 lessons | ✅ seeded in SQLite |
 | Learning home (level, streak, daily goal, Continue Learning) | ✅ working |
 | Five-step lesson player (discover → listen → practise → challenge → celebrate) | ✅ working |
-| Real photographs | ✅ 81 photos bundled offline |
+| Real photographs | ✅ 152 photos bundled offline, every card except letter and number glyphs |
 | Picture lessons (animals, fruits, objects, transport) | ✅ domestic / wild grouping |
 | Pronunciation guides | ✅ e.g. `EL-uh-fuhnt`, `KROK-uh-dyle` |
 | Practice paper with tracing guide (Writing, Maths) | ✅ canvas, finger / pen / mouse |
