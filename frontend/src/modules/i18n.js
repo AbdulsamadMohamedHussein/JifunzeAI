@@ -110,7 +110,6 @@ const EN = {
   "lesson.empty": "The pictures and activities for this lesson arrive in the next development phase. You can still listen to the lesson title.",
   "lesson.tapTip": "Tap a lesson to open it, then tap any card to hear the word.",
   "lesson.saving": "Saving your star…",
-  "lesson.cardMeta": "Ages {min}–{max} · Level {level}",
 
   "player.lessonPlayer": "LESSON PLAYER",
   "player.leave": "Leave the lesson",
@@ -275,7 +274,6 @@ const SW = {
   "lesson.empty": "Picha na shughuli za somo hili zitakuja katika awamu ijayo. Bado unaweza kusikiliza kichwa cha somo.",
   "lesson.tapTip": "Gusa somo kuifungua, kisha gusa kadi yoyote kusikia neno.",
   "lesson.saving": "Inahifadhi nyota yako…",
-  "lesson.cardMeta": "Miaka {min}–{max} · Ngazi {level}",
 
   "player.lessonPlayer": "ENEO LA SOMO",
   "player.leave": "Ondoka kwenye somo",

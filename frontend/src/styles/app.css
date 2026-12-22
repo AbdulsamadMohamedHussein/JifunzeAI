@@ -618,6 +618,35 @@ h3 {
   letter-spacing: 0.4px;
 }
 
+.lesson-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.lesson-card .card-photo {
+  transition: transform 0.35s ease;
+}
+
+.lesson-card:hover .card-photo,
+.lesson-card:focus-visible .card-photo {
+  transform: scale(1.05);
+}
+
+.lesson-card-level {
+  position: absolute;
+  top: 28px;
+  left: 28px;
+  z-index: 2;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--color-electric-blue);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  box-shadow: 0 1px 4px rgba(16, 42, 76, 0.18);
+}
+
 .complete-btn {
   margin-top: var(--space-5);
 }

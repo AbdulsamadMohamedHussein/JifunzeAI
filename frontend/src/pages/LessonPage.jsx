@@ -225,6 +225,9 @@ export default function LessonPage({
                     onSpeak({ label: lesson.title, detail: lesson.description });
                   }}
                 >
+                  <span className="lesson-card-level">
+                    {t("lesson.levelChip", { level: lesson.difficulty })}
+                  </span>
                   <LessonImage
                     className="card-photo"
                     src={getLessonImage(lesson.slug)}
@@ -234,11 +237,8 @@ export default function LessonPage({
                   <h3>{lesson.title}</h3>
                   <p>{lesson.description}</p>
                   <span className="lesson-card-meta">
-                    {t("lesson.cardMeta", {
-                      min: lesson.ageMin,
-                      max: lesson.ageMax,
-                      level: lesson.difficulty
-                    })}
+                    {t("lesson.ages", { min: lesson.ageMin, max: lesson.ageMax })} ·{" "}
+                    {t("lesson.minutes", { count: lesson.durationMinutes })}
                   </span>
                 </button>
               ))}

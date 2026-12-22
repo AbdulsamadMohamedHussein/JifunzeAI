@@ -13,6 +13,7 @@ const LESSON_IMAGES = {
   "reading-practice": "/images/lessons/reading-practice.jpg",
   "letter-tracing": "/images/lessons/letter-tracing.jpg",
   "number-writing": "/images/lessons/number-writing.jpg",
+  "sentence-building": "/images/lessons/sentence-building.jpg",
   animals: "/images/lessons/animals.jpg",
   "fruits-vegetables": "/images/lessons/fruits-vegetables.jpg",
   "everyday-objects": "/images/lessons/everyday-objects.jpg",

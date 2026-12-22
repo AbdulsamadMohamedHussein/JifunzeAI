@@ -20,8 +20,9 @@ while staying sharp on a laptop screen.
 | phonics.jpg | https://en.wikipedia.org/wiki/Phonics |
 | word-building.jpg | https://en.wikipedia.org/wiki/Scrabble |
 | reading-practice.jpg | https://en.wikipedia.org/wiki/Reading |
-| letter-tracing.jpg | https://en.wikipedia.org/wiki/Handwriting |
-| number-writing.jpg | https://en.wikipedia.org/wiki/Handwriting |
+| letter-tracing.jpg | https://en.wikipedia.org/wiki/Exercise_book |
+| number-writing.jpg | https://en.wikipedia.org/wiki/Mathematics_education |
+| sentence-building.jpg | https://en.wikipedia.org/wiki/Pencil |
 | animals.jpg | https://en.wikipedia.org/wiki/African_bush_elephant |
 | fruits-vegetables.jpg | https://en.wikipedia.org/wiki/Apple |
 | everyday-objects.jpg | https://en.wikipedia.org/wiki/Chair |
