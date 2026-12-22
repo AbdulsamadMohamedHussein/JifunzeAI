@@ -1,0 +1,48 @@
+/*
+ * JifunzeAI design tokens.
+ * Palette required by the product brief: midnight navy, electric blue,
+ * sky blue, warm yellow, soft green and white backgrounds.
+ * Fonts are local only so the app looks the same with no internet.
+ */
+:root {
+  --color-navy: #102b55;
+  --color-navy-deep: #0a1e3c;
+  --color-electric-blue: #2f6fed;
+  --color-electric-blue-dark: #2458c4;
+  --color-sky-blue: #7fb6ff;
+  --color-sky-blue-soft: #e8f0ff;
+  --color-warm-yellow: #ffca51;
+  --color-warm-yellow-soft: #fff6d9;
+  --color-soft-green: #3fbf7f;
+  --color-soft-green-soft: #e9f7ee;
+  --color-white: #ffffff;
+
+  --color-ink: #20334f;
+  --color-ink-soft: #4e607b;
+  --color-muted: #8190a6;
+  --color-surface: #f4f7fc;
+  --color-border: #e8edf5;
+  --color-border-strong: #d7e2f0;
+  --color-danger: #c53b4b;
+
+  --font-family: "Nunito", "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
+
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  --shadow-card: 0 8px 22px rgba(35, 76, 128, 0.06);
+  --shadow-raised: 0 15px 50px rgba(35, 76, 128, 0.12);
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 40px;
+
+  --topbar-height: 76px;
+  --sidebar-width: 232px;
+}

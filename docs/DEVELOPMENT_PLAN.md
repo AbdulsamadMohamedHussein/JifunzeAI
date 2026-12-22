@@ -1,0 +1,176 @@
+# JifunzeAI — Development Plan
+
+Last updated: Phase 1 (Foundation) complete.
+
+This document is the single source of truth for what exists, what is missing and
+what comes next. Update the status column as each phase lands.
+
+---
+
+## 1. Where the project stands after Phase 1
+
+### What already worked before Phase 1
+
+- React + Vite front end, Express back end, SQLite file, Electron shell.
+- A single-screen dashboard, hard-coded lesson lists and a text-to-speech button.
+
+### What was broken and is now fixed
+
+| Problem | Impact | Fix |
+| --- | --- | --- |
+| Every source file was saved with a UTF-8 BOM | Vite refused to build the front end (`Unexpected token '﻿'` when reading `package.json`) | BOM stripped from all 11 files; tooling now writes plain UTF-8 |
+| `App.jsx` had a JSX syntax error around the card list | Front end could not compile at all | File split into components and pages, syntax error gone |
+| `better-sqlite3` native binary was never built (npm 12 blocks install scripts by default) | The API crashed on start with `Could not locate the bindings file` | Replaced with Node's built-in `node:sqlite`, so there is no native module to compile |
+| Electron binary was never downloaded (same install-script block) | `npm run dev` could not open the desktop window | Install scripts approved for `electron` and `electron-winstaller` |
+| Backend never started in the packaged application | A built installer would show a blank window | Electron now spawns the API with `ELECTRON_RUN_AS_NODE` and waits for health |
+| `dotenv` was installed but never loaded | `PORT` / `NODE_ENV` in `.env` were silently ignored | `src/config/env.js` loads and validates configuration once |
+| SQLite file lived inside the app folder | Database would be read-only inside `app.asar` | `DATA_DIR` is set to the user profile in the desktop build |
+| `frontend/dist` was loaded with `file://` | Absolute asset paths break after packaging | Production loads `http://127.0.0.1:5000`, the API serves the built app |
+| One 325-line component held all state and content | Nothing could be reused or tested | Code is organised by responsibility (see below) |
+
+---
+
+## 2. Current architecture
+
+```
+JifunzeAI/
+├─ frontend/                     React 19 + Vite 6
+│  ├─ src/
+│  │  ├─ components/
+│  │  │  ├─ layout/              AppHeader, AppSidebar, ContentToolbar, AppFooter
+│  │  │  └─ ui/                  ModuleCard, LearningCard, PageIntro, Notice, ConnectionBadge
+│  │  ├─ hooks/                  useSpeech, useStudent, useLessons, useBackendStatus
+│  │  ├─ modules/                registry.js (learning areas) + content.js (lesson items)
+│  │  ├─ pages/                  OnboardingPage, HomePage, LessonPage, AITeacherPage
+│  │  ├─ services/api.js         single fetch wrapper with timeout + typed errors
+│  │  ├─ styles/                 tokens.css (design tokens) + app.css
+│  │  ├─ App.jsx                 shell: page routing, session state, progress actions
+│  │  └─ main.jsx                React entry point
+│  └─ public/                    static icons
+├─ backend/                      Node 22+ / Express 5
+│  ├─ src/
+│  │  ├─ config/env.js           dotenv, data directory, CORS origins, port
+│  │  ├─ database/               connection.js, migrate.js, migrations/, seed.js
+│  │  ├─ middleware/             securityHeaders, notFound, errorHandler
+│  │  ├─ routes/                 one router per resource
+│  │  ├─ controllers/            request/response only
+│  │  ├─ services/               all SQL lives here
+│  │  ├─ validators/             input rules per endpoint
+│  │  ├─ utils/                  HttpError, validation helpers
+│  │  ├─ app.js                  express app factory (no listen)
+│  │  └─ server.js               migrations, seed, listen, graceful shutdown
+│  └─ data/                      SQLite database (git-ignored)
+├─ desktop/main.cjs              Electron window, backend process, child-safety policy
+├─ assets/                       brand assets
+└─ docs/                         this plan
+```
+
+### Data model (migration `001_core_schema`)
+
+`parents`, `languages`, `students`, `lesson_categories`, `lessons`,
+`learning_activities`, `progress`, `achievements`, `student_rewards`,
+`learning_sessions`, `parental_settings`, `ai_interaction_events`.
+
+Design rules enforced in the schema:
+
+- A child is stored as a first name, an age and a level. Nothing else.
+- Deleting a `students` row cascades to progress, rewards, sessions, settings
+  and AI safety events.
+- `progress` is unique per learner and lesson, so repeating a lesson updates the
+  row instead of creating duplicates.
+- `ai_interaction_events` stores metadata only (event type, risk level,
+  category, latency). Message text is never stored.
+- New parental settings start closed: no AI chat, no microphone, no voice
+  retention.
+
+### API surface (v1)
+
+| Method | Route | Purpose |
+| --- | --- | --- |
+| GET | `/api/health` | Status, version, database reachability |
+| GET | `/api/categories` | Learning areas with lesson counts |
+| GET | `/api/lessons?category=slug` | Lesson list, optionally per area |
+| GET | `/api/lessons/:id` | One lesson |
+| POST | `/api/students` | Create a learner profile (name + age 4–7) |
+| GET | `/api/students/:id` | Read a learner profile |
+| GET | `/api/students/:id/summary` | Stars, completions and recent activity |
+| POST | `/api/progress` | Record or repeat a lesson |
+| GET | `/api/progress/:studentId` | Full progress history |
+
+Errors always return `{ "error": { "message", "code" } }`. Stack traces stay in
+the local log.
+
+---
+
+## 3. Phase roadmap
+
+Status legend: ✅ done · ▶ next · ☐ planned
+
+| Phase | Scope | Status |
+| --- | --- | --- |
+| 1 | Foundation: architecture, Electron, React, Express, database, branding | ✅ |
+| 2 | UI/UX: child interface polish, parent interface shell, routing, navigation | ▶ |
+| 3 | Literacy: alphabet, phonics, word building, reading, spelling | ☐ |
+| 4 | Visual learning: picture dictionary, objects, animals, transport, body | ☐ |
+| 5 | Communication: speaking academy, polite words, conversations | ☐ |
+| 6 | Kenya discovery: counties map, geography, wildlife, government, sports | ☐ |
+| 7 | World explorer: continents, oceans, countries, flags, mountains | ☐ |
+| 8 | Additional academics: mathematics, shapes, colours, stories, songs, games | ☐ |
+| 9 | AI integration: tutor, speech, moderation, personalisation | ☐ |
+| 10 | Parent dashboard: profiles, reports, settings, PIN gate | ☐ |
+| 11 | Security and testing: unit, integration, desktop and child-safety tests | ☐ |
+| 12 | Production: installer, documentation, QA | ☐ |
+
+### Phase 2 — planned work (next)
+
+1. Real navigation with `react-router-dom` so deep links and back/forward work.
+2. Parent and teacher area shell: profile switcher, progress report, settings,
+   protected by a parent PIN (`parental_settings` already models the limits).
+3. Lesson player frame shared by every module: listen → practise → quiz → reward.
+4. KiSwahili language switch using the `languages` table and `speechSynthesis`
+   `sw-KE` voices.
+5. Accessibility and child-usability pass: keyboard focus order, contrast
+   checks, minimum 44px hit areas, reduced-motion support.
+
+### Added since Phase 1
+
+- **Practice paper** (`components/practice/PracticePaper.jsx`): every Writing and
+  Mathematics lesson now includes a blank ruled sheet with a faded guide letter,
+  number or sum. The child writes with a finger, pen or mouse on a canvas layer;
+  the guide chips switch what is being traced and "Clear paper" starts again.
+  Handwriting recognition (feature 12) will score these strokes in a later phase.
+- **Real photographs**: 51 photos (27 lesson covers, 24 object pictures) are
+  bundled in `frontend/public/images`, so they work offline. `LessonImage`
+  falls back to the emoji when a picture is missing. Sources: docs/IMAGE_CREDITS.md.
+- **Map links**: Kenya lessons offer "Open … in Google Maps", which launches the
+  default browser from the desktop app instead of browsing inside the window.
+- **Pronunciations**: learning cards show a written guide such as `EL-uh-fuhnt`
+  instead of relying on spoken playback (the card still speaks when tapped).
+- **Animals lesson rebuilt**: 30 animals with real photographs, split into
+  Domestic animals (12) and Wild animals (18), using the grouped content shape
+  `{ groups: [{ title, emoji, items }] }` that `getLessonGroups()` normalises.
+
+### Known gaps to close later
+
+- Brand assets: a real `assets/jifunzeai.ico` (256×256) is required for the
+  Windows window icon and installer. The SVG is a placeholder.
+- Real photography for picture lessons (Phase 4). Emoji are placeholders.
+- Lesson content currently lives in `frontend/src/modules/content.js`; Phase 3
+  moves it into `learning_activities` so content can be updated without a build.
+- No automated tests yet; Phase 11 adds them.
+- Government, sports and airport data (features 36–38) must be fetched from a
+  trusted source at release time, never hard-coded permanently.
+
+---
+
+## 4. Decisions log
+
+- **`node:sqlite` instead of `better-sqlite3`.** Electron 39 ships Node 22.22
+  with `node:sqlite` enabled (verified locally). This removes native-module
+  rebuilds, so `electron-builder` never has to rebuild binaries for the Electron
+  ABI. The trade-off is an experimental-feature warning in the log.
+- **Production runs the SPA from the API origin.** Same-origin requests mean no
+  CORS in the packaged app and one CSP for the whole product.
+- **No remote fonts.** The Google Fonts import was removed so the interface
+  looks correct offline; the font stack prefers installed Nunito, then Segoe UI.
+- **`backend/data` stays out of Git.** Learner progress is personal data.

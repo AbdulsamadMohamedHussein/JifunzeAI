@@ -1,0 +1,225 @@
+<div align="center">
+
+<img src="docs/banners/hero.svg" alt="JifunzeAI — Learn. Read. Speak. Discover." width="100%" />
+
+<br />
+
+[![React](https://img.shields.io/badge/React-19-2F6FED?style=for-the-badge&logo=react&logoColor=white)](https://react.dev)
+[![Electron](https://img.shields.io/badge/Electron-39-102B55?style=for-the-badge&logo=electron&logoColor=white)](https://www.electronjs.org)
+[![Node](https://img.shields.io/badge/Node.js-22%2B-3FBF7F?style=for-the-badge&logo=node.js&logoColor=white)](https://nodejs.org)
+[![SQLite](https://img.shields.io/badge/SQLite-node%3Asqlite-FFCA51?style=for-the-badge&logo=sqlite&logoColor=102B55)](https://nodejs.org/api/sqlite.html)
+[![Platform](https://img.shields.io/badge/Windows-10%2F11-7FB6FF?style=for-the-badge&logo=windows&logoColor=white)](#)
+[![Phase](https://img.shields.io/badge/Phase-1%20Foundation%20complete-3FBF7F?style=for-the-badge)](#-roadmap)
+
+**A safe, offline-first AI teacher for Kenyan children aged 4–7.**
+JifunzeAI teaches reading, writing, speaking, good manners, Kenyan and world knowledge — through real pictures, sound and short guided lessons, on a Windows PC at home or in class.
+
+</div>
+
+---
+
+<div align="center">
+
+### Inside the app
+
+<table>
+<tr>
+<td width="50%"><img src="docs/screenshots/animals.png" alt="Animals Around Us lesson with real photographs and pronunciation guides" /></td>
+<td width="50%"><img src="docs/screenshots/world-explorer.png" alt="World Explorer learning area with real photographs" /></td>
+</tr>
+<tr>
+<td align="center"><sub><b>Picture lessons</b> — 30 animals, real photographs, written pronunciation, domestic vs wild</sub></td>
+<td align="center"><sub><b>World Explorer</b> — every learning area is data-driven and photo-backed</sub></td>
+</tr>
+</table>
+
+</div>
+
+<img src="docs/banners/worlds.svg" alt="Nine learning worlds" width="100%" />
+
+## Why JifunzeAI
+
+Most learning apps for this age group are built for fast internet, a tablet and a credit card. JifunzeAI is built for a shared Windows laptop in Nairobi, Kisumu or Garissa: it installs once, works without internet, and never asks a child for personal information.
+
+- **Local first.** Photos, lessons and progress live on the device. No account, no sign-up.
+- **Data driven.** Lessons, learning areas and object pictures come from the database — adding content never means rewriting screens.
+- **Child sized.** Large tap targets, short sentences, spoken words and a written pronunciation guide for every new word.
+- **Safe by default.** Cameras, microphones and notifications are denied until a parent switches them on.
+
+## What works today
+
+| Area | Status |
+| --- | --- |
+| Onboarding (first name + age 4–7) | ✅ working |
+| Nine learning areas, 29 lessons | ✅ seeded in SQLite |
+| Real photographs | ✅ 81 photos bundled offline |
+| Picture lessons (animals, fruits, objects, transport) | ✅ domestic / wild grouping |
+| Pronunciation guides | ✅ e.g. `EL-uh-fuhnt`, `KROK-uh-dyle` |
+| Practice paper with tracing guide (Writing, Maths) | ✅ canvas, finger / pen / mouse |
+| Stars, completion and learner summary | ✅ saved locally per learner |
+| Online / offline indicator | ✅ live health badge |
+| Kenya lessons → Google Maps | ✅ opens in the default browser |
+| Speaking to the AI teacher | 🚧 Phase 9 |
+| Parent dashboard and PIN | 🚧 Phase 10 |
+
+<img src="docs/banners/safety.svg" alt="Child safety first" width="100%" />
+
+## Child safety
+
+- **Parent-controlled onboarding.** A profile is created by an adult with a first name and an age — no email, no photo, no location.
+- **No adverts, no chat rooms, no strangers, no open browsing.** External links (maps) leave the app and open in the system browser.
+- **Permission policy.** `setPermissionRequestHandler` denies camera, microphone and notifications at the Electron session level until a parent enables them in settings.
+- **Voice is not retained.** `parental_settings.retain_voice_recordings` defaults to `0`.
+- **AI metadata only.** The safety table stores event type, risk level and latency — never the child's words.
+- **Local only.** The API binds to `127.0.0.1` and is never exposed to a network.
+- **Delete means delete.** Learner rows cascade to progress, rewards, sessions and settings.
+
+## Architecture
+
+```
+JifunzeAI/
+├─ frontend/                 React 19 + Vite 6
+│  ├─ src/
+│  │  ├─ components/
+│  │  │  ├─ layout/          AppHeader · AppSidebar · ContentToolbar · AppFooter
+│  │  │  ├─ ui/              LearningCard · ModuleCard · LessonImage · Notice …
+│  │  │  └─ practice/        PracticePaper (tracing canvas)
+│  │  ├─ hooks/              useSpeech · useStudent · useLessons · useBackendStatus
+│  │  ├─ modules/            registry.js · content.js · images.js
+│  │  ├─ pages/              Onboarding · Home · Lesson · AITeacher
+│  │  ├─ services/api.js     typed fetch wrapper with timeout + friendly errors
+│  │  └─ styles/             tokens.css · app.css
+│  └─ public/images/         lessons/ · animals/ · items/   (offline photos)
+├─ backend/                  Express 5 · node:sqlite
+│  └─ src/
+│     ├─ config/             env.js
+│     ├─ database/           connection · migrate · migrations · seed
+│     ├─ routes/ controllers/ services/ validators/ middleware/ utils/
+│     ├─ app.js              express app factory
+│     └─ server.js           migrations → seed → listen → graceful shutdown
+├─ desktop/main.cjs          Electron window, API process, child-safety policy
+├─ docs/                     DEVELOPMENT_PLAN.md · IMAGE_CREDITS.md · banners/
+└─ assets/                   brand assets
+```
+
+### Database
+
+SQLite via Node's built-in `node:sqlite` — no native module, so packaging never needs an ABI rebuild.
+
+`parents` · `languages` · `students` · `lesson_categories` · `lessons` · `learning_activities` · `progress` · `achievements` · `student_rewards` · `learning_sessions` · `parental_settings` · `ai_interaction_events`
+
+`progress` is unique per learner and lesson, so repeating a lesson updates it instead of duplicating rows.
+
+### API
+
+| Method | Route | Purpose |
+| --- | --- | --- |
+| `GET` | `/api/health` | Status, version, database reachability |
+| `GET` | `/api/categories` | Learning areas with lesson counts |
+| `GET` | `/api/lessons?category=reading` | Lessons, optionally per area |
+| `GET` | `/api/lessons/:id` | One lesson |
+| `POST` | `/api/students` | Create a learner profile |
+| `GET` | `/api/students/:id/summary` | Stars, completions, recent activity |
+| `POST` | `/api/progress` | Record or repeat a lesson |
+| `GET` | `/api/progress/:studentId` | Full progress history |
+
+Errors always answer `{ "error": { "message", "code" } }`; stack traces stay in the local log.
+
+## Quick start
+
+**Requirements:** Windows 10/11 and Node.js 22.13+ (Node 24 LTS recommended).
+
+```powershell
+git clone https://github.com/AbdulsamadMohamedHussein/JifunzeAI.git
+cd JifunzeAI
+
+npm install
+npm install --prefix frontend
+npm install --prefix backend
+```
+
+If npm blocks dependency install scripts, approve them once:
+
+```powershell
+npm install-scripts approve electron electron-winstaller
+```
+
+Run the whole stack — API, Vite and the desktop window:
+
+```powershell
+npm run dev
+```
+
+Or one piece at a time:
+
+```powershell
+npm run dev:server     # API on http://127.0.0.1:5000
+npm run dev:web        # Browser UI on http://127.0.0.1:5173
+npm run dev:desktop    # Electron window
+```
+
+### Build the Windows app
+
+```powershell
+npm run build          # production front end
+npm run package        # NSIS installer in release/
+npm run package:dir    # unpacked app (fast smoke test)
+```
+
+The packaged app stores the database in `%APPDATA%\JifunzeAI\data`, so progress survives updates.
+
+## Configuration
+
+Copy `backend/.env.example` to `backend/.env`:
+
+| Variable | Default | Meaning |
+| --- | --- | --- |
+| `NODE_ENV` | `development` | `production` serves the built UI and hides internals |
+| `HOST` / `PORT` | `127.0.0.1` / `5000` | Local API address |
+| `CORS_ORIGINS` | Vite origins | Allowed browser origins in development |
+| `DATA_DIR` | `backend/data` | SQLite location |
+| `SERVE_FRONTEND` | `false` | Serve `frontend/dist` from the API process |
+
+## Roadmap
+
+| Phase | Scope | Status |
+| --- | --- | --- |
+| 1 | Foundation: architecture, Electron shell, API, database, branding | ✅ |
+| 2 | UI/UX: routing, parent area shell, shared lesson player | ▶ next |
+| 3 | Literacy: alphabet, phonics, word building, reading, spelling | ☐ |
+| 4 | Visual learning: full picture dictionary, human body | ☐ |
+| 5 | Communication: speaking academy, conversations | ☐ |
+| 6 | Kenya discovery: 47 counties map, government, sports, airports | ☐ |
+| 7 | World explorer: countries, flags, mountains | ☐ |
+| 8 | Mathematics, shapes, colours, songs, games | ☐ |
+| 9 | AI tutor: voice, moderation, personalisation | ☐ |
+| 10 | Parent dashboard: reports, PIN, limits | ☐ |
+| 11 | Testing: unit, integration, desktop, child-safety | ☐ |
+| 12 | Production: installer, documentation, QA | ☐ |
+
+Detailed notes, decisions and known gaps: **[docs/DEVELOPMENT_PLAN.md](docs/DEVELOPMENT_PLAN.md)**.
+
+## Engineering notes
+
+- **`node:sqlite` over `better-sqlite3`.** Electron 39 ships Node 22.22 with SQLite enabled, so there is no native rebuild step and `electron-builder` stays simple. Trade-off: an experimental-feature warning in the log.
+- **Same-origin production.** The packaged app loads `http://127.0.0.1:5000` served by the API, so there is no CORS and one Content-Security-Policy covers the product.
+- **Proxy-proof localhost.** The Electron session is pinned to `direct` so a school proxy can never intercept traffic to `127.0.0.1`.
+- **Offline-safe fonts.** No remote font imports; the stack prefers an installed Nunito, then Segoe UI.
+- **BOM-free source.** Vite refuses to build when `package.json` starts with a UTF-8 BOM — the repo is normalised to plain UTF-8.
+
+## Credits
+
+Photographs come from Wikipedia / Wikimedia Commons and are stored locally for offline use. Sources are listed in **[docs/IMAGE_CREDITS.md](docs/IMAGE_CREDITS.md)** — review and record author + licence before a commercial release.
+
+Icons by [Lucide](https://lucide.dev). Built with React, Vite, Express and Electron.
+
+## Licence
+
+Source-available for review and collaboration. All rights reserved © JifunzeAI.
+Contact the author before redistributing or publishing builds.
+
+<div align="center">
+
+**Made with ❤️ for the next generation of Kenyan learners.**
+
+</div>

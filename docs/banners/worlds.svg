@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="520" viewBox="0 0 1600 520" role="img" aria-label="Nine learning worlds inside JifunzeAI">
+  <defs>
+    <linearGradient id="band" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F4F7FC"/>
+      <stop offset="100%" stop-color="#E8F0FF"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1600" height="520" fill="url(#band)"/>
+  <rect x="0" y="0" width="1600" height="10" fill="#2F6FED"/>
+
+  <text x="96" y="92" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="34" font-weight="800" fill="#102B55">Nine learning worlds, one friendly teacher</text>
+  <text x="96" y="128" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="20" fill="#8190A6">Every area is stored in the database, so new lessons appear without changing the interface.</text>
+
+  <g font-family="Segoe UI, Helvetica, Arial, sans-serif">
+    <!-- Row 1 -->
+    <g transform="translate(96, 168)">
+      <rect width="450" height="94" rx="18" fill="#FFFFFF"/>
+      <rect x="18" y="18" width="58" height="58" rx="16" fill="#E8F0FF"/>
+      <text x="47" y="55" font-size="16" font-weight="800" fill="#2F6FED" text-anchor="middle">ABC</text>
+      <text x="94" y="42" font-size="19" font-weight="800" fill="#102B55">Reading Academy</text>
+      <text x="94" y="68" font-size="15" fill="#8190A6">Letters, phonics, word building</text>
+    </g>
+    <g transform="translate(574, 168)">
+      <rect width="450" height="94" rx="18" fill="#FFFFFF"/>
+      <rect x="18" y="18" width="58" height="58" rx="16" fill="#FFF0E5"/>
+      <text x="47" y="55" font-size="16" font-weight="800" fill="#C4701D" text-anchor="middle">Aa</text>
+      <text x="94" y="42" font-size="19" font-weight="800" fill="#102B55">Writing Academy</text>
+      <text x="94" y="68" font-size="15" fill="#8190A6">Tracing on a blank paper</text>
+    </g>
+    <g transform="translate(1052, 168)">
+      <rect width="450" height="94" rx="18" fill="#FFFFFF"/>
+      <rect x="18" y="18" width="58" height="58" rx="16" fill="#E6F8EE"/>
+      <text x="47" y="55" font-size="15" font-weight="800" fill="#1F7A4D" text-anchor="middle">30</text>
+      <text x="94" y="42" font-size="19" font-weight="800" fill="#102B55">Picture Learning</text>
+      <text x="94" y="68" font-size="15" fill="#8190A6">Real photos, domestic and wild</text>
+    </g>
+
+    <!-- Row 2 -->
+    <g transform="translate(96, 278)">
+      <rect width="450" height="94" rx="18" fill="#FFFFFF"/>
+      <rect x="18" y="18" width="58" height="58" rx="16" fill="#F4EAFE"/>
+      <text x="47" y="55" font-size="16" font-weight="800" fill="#7A3FBF" text-anchor="middle">Hi</text>
+      <text x="94" y="42" font-size="19" font-weight="800" fill="#102B55">Speaking Academy</text>
+      <text x="94" y="68" font-size="15" fill="#8190A6">Greetings and conversations</text>
+    </g>
+    <g transform="translate(574, 278)">
+      <rect width="450" height="94" rx="18" fill="#FFFFFF"/>
+      <rect x="18" y="18" width="58" height="58" rx="16" fill="#FFEAF0"/>
+      <text x="47" y="55" font-size="16" font-weight="800" fill="#C23A63" text-anchor="middle">Ty</text>
+      <text x="94" y="42" font-size="19" font-weight="800" fill="#102B55">Good Manners</text>
+      <text x="94" y="68" font-size="15" fill="#8190A6">Kindness, sharing, hygiene, safety</text>
+    </g>
+    <g transform="translate(1052, 278)">
+      <rect width="450" height="94" rx="18" fill="#FFFFFF"/>
+      <rect x="18" y="18" width="58" height="58" rx="16" fill="#FFF1E5"/>
+      <text x="47" y="55" font-size="15" font-weight="800" fill="#B3541E" text-anchor="middle">KE</text>
+      <text x="94" y="42" font-size="19" font-weight="800" fill="#102B55">Discover Kenya</text>
+      <text x="94" y="68" font-size="15" fill="#8190A6">Symbols, wildlife, counties, maps</text>
+    </g>
+
+    <!-- Row 3 -->
+    <g transform="translate(96, 388)">
+      <rect width="450" height="94" rx="18" fill="#FFFFFF"/>
+      <rect x="18" y="18" width="58" height="58" rx="16" fill="#E7F4FF"/>
+      <text x="47" y="55" font-size="15" font-weight="800" fill="#1F6FB2" text-anchor="middle">WV</text>
+      <text x="94" y="42" font-size="19" font-weight="800" fill="#102B55">World Explorer</text>
+      <text x="94" y="68" font-size="15" fill="#8190A6">Continents, oceans, flags</text>
+    </g>
+    <g transform="translate(574, 388)">
+      <rect width="450" height="94" rx="18" fill="#FFFFFF"/>
+      <rect x="18" y="18" width="58" height="58" rx="16" fill="#F0EDFF"/>
+      <text x="47" y="55" font-size="16" font-weight="800" fill="#5B4BC4" text-anchor="middle">123</text>
+      <text x="94" y="42" font-size="19" font-weight="800" fill="#102B55">Mathematics</text>
+      <text x="94" y="68" font-size="15" fill="#8190A6">Counting, adding, shapes, colours</text>
+    </g>
+    <g transform="translate(1052, 388)">
+      <rect width="450" height="94" rx="18" fill="#FFFFFF"/>
+      <rect x="18" y="18" width="58" height="58" rx="16" fill="#FFF6D9"/>
+      <text x="47" y="55" font-size="16" font-weight="800" fill="#9B7013" text-anchor="middle">♪</text>
+      <text x="94" y="42" font-size="19" font-weight="800" fill="#102B55">Songs &amp; Stories</text>
+      <text x="94" y="68" font-size="15" fill="#8190A6">Read-along stories and rhymes</text>
+    </g>
+  </g>
+</svg>

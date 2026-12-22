@@ -1,0 +1,59 @@
+{
+  "name": "jifunzeai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AI-powered educational desktop application for Kenyan children aged 4-7",
+  "author": "JifunzeAI",
+  "main": "desktop/main.cjs",
+  "scripts": {
+    "install:all": "npm install && npm install --prefix frontend && npm install --prefix backend",
+    "dev:web": "npm --prefix frontend run dev",
+    "dev:server": "npm --prefix backend run dev",
+    "dev:desktop": "wait-on http://127.0.0.1:5173 http://127.0.0.1:5000/api/health && electron .",
+    "dev": "concurrently -k -n SERVER,WEB,DESKTOP \"npm:dev:server\" \"npm:dev:web\" \"npm:dev:desktop\"",
+    "build": "npm --prefix frontend run build",
+    "start:server": "npm --prefix backend start",
+    "package": "npm run build && electron-builder",
+    "package:dir": "npm run build && electron-builder --dir"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1",
+    "electron": "^39.2.7",
+    "electron-builder": "^26.0.12",
+    "wait-on": "^8.0.4"
+  },
+  "build": {
+    "appId": "com.jifunzeai.desktop",
+    "productName": "JifunzeAI",
+    "directories": {
+      "output": "release",
+      "buildResources": "assets"
+    },
+    "files": [
+      "desktop/**/*",
+      "assets/**/*",
+      "frontend/dist/**/*",
+      "backend/src/**/*",
+      "backend/package.json",
+      "backend/node_modules/**/*"
+    ],
+    "asar": true,
+    "asarUnpack": [
+      "backend/**/*",
+      "frontend/dist/**/*"
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "artifactName": "JifunzeAI-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "JifunzeAI"
+    }
+  }
+}

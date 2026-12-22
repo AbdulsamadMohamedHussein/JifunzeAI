@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="560" viewBox="0 0 1600 560" role="img" aria-label="JifunzeAI — Learn. Read. Speak. Discover.">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0A1E3C"/>
+      <stop offset="55%" stop-color="#12376B"/>
+      <stop offset="100%" stop-color="#2F6FED"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#7FB6FF" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#7FB6FF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFCA51" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#FFCA51" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="mark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFCA51"/>
+      <stop offset="100%" stop-color="#FFB020"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#EAF2FF"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1600" height="560" fill="url(#bg)"/>
+  <circle cx="1350" cy="70" r="320" fill="url(#glow1)"/>
+  <circle cx="180" cy="520" r="260" fill="url(#glow2)"/>
+  <circle cx="1480" cy="470" r="90" fill="#7FB6FF" opacity="0.12"/>
+  <circle cx="760" cy="-40" r="70" fill="#FFFFFF" opacity="0.06"/>
+
+  <!-- Brand mark -->
+  <g transform="translate(96, 96)">
+    <rect width="104" height="104" rx="28" fill="url(#mark)"/>
+    <path d="M30 74V34a10 10 0 0 1 10-10h34a8 8 0 0 1 0 16H50v34a8 8 0 0 1-16 0z" fill="#0A1E3C"/>
+    <circle cx="72" cy="70" r="10" fill="#0A1E3C"/>
+  </g>
+
+  <text x="232" y="132" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="26" font-weight="700" letter-spacing="4" fill="#7FB6FF">KENYA · AGES 4–7 · WINDOWS</text>
+  <text x="96" y="286" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="112" font-weight="800" fill="#FFFFFF">JifunzeAI</text>
+  <text x="100" y="348" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="42" font-weight="600" fill="#FFCA51">Learn. Read. Speak. Discover.</text>
+  <text x="100" y="404" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="24" fill="#CFE0FF">A safe, offline-first digital teacher for young learners in Kenya.</text>
+
+  <!-- Feature chips -->
+  <g font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="19" font-weight="700">
+    <rect x="100" y="452" width="196" height="50" rx="25" fill="#FFFFFF" opacity="0.12"/>
+    <text x="126" y="484" fill="#FFFFFF">React + Electron</text>
+    <rect x="312" y="452" width="150" height="50" rx="25" fill="#FFFFFF" opacity="0.12"/>
+    <text x="338" y="484" fill="#FFFFFF">SQLite local</text>
+    <rect x="478" y="452" width="176" height="50" rx="25" fill="#FFFFFF" opacity="0.12"/>
+    <text x="504" y="484" fill="#FFFFFF">Works offline</text>
+    <rect x="670" y="452" width="150" height="50" rx="25" fill="#FFFFFF" opacity="0.12"/>
+    <text x="696" y="484" fill="#FFFFFF">AI-ready</text>
+  </g>
+
+  <!-- App preview -->
+  <g transform="translate(960, 84)">
+    <rect width="548" height="392" rx="28" fill="#0A1E3C" opacity="0.5"/>
+    <rect x="14" y="14" width="520" height="364" rx="20" fill="url(#card)"/>
+    <rect x="14" y="14" width="520" height="58" rx="20" fill="#FFFFFF"/>
+    <rect x="14" y="52" width="520" height="20" fill="#FFFFFF"/>
+    <circle cx="46" cy="43" r="11" fill="#FFCA51"/>
+    <rect x="70" y="35" width="96" height="16" rx="8" fill="#102B55"/>
+    <rect x="404" y="33" width="108" height="22" rx="11" fill="#E9F7EE"/>
+
+    <rect x="34" y="92" width="112" height="266" rx="14" fill="#FFFFFF"/>
+    <g fill="#D9E7FB">
+      <rect x="50" y="110" width="80" height="12" rx="6"/>
+      <rect x="50" y="136" width="80" height="12" rx="6"/>
+      <rect x="50" y="162" width="80" height="12" rx="6"/>
+      <rect x="50" y="188" width="80" height="12" rx="6"/>
+      <rect x="50" y="214" width="80" height="12" rx="6"/>
+      <rect x="50" y="240" width="80" height="12" rx="6"/>
+    </g>
+    <rect x="50" y="110" width="80" height="12" rx="6" fill="#2F6FED"/>
+
+    <rect x="162" y="92" width="352" height="86" rx="16" fill="#12376B"/>
+    <rect x="182" y="112" width="140" height="14" rx="7" fill="#7FB6FF"/>
+    <rect x="182" y="136" width="220" height="20" rx="10" fill="#FFFFFF"/>
+
+    <g>
+      <rect x="162" y="194" width="108" height="80" rx="14" fill="#FFFFFF"/>
+      <circle cx="216" cy="222" r="16" fill="#E8F0FF"/>
+      <rect x="180" y="248" width="72" height="10" rx="5" fill="#D9E7FB"/>
+      <rect x="288" y="194" width="108" height="80" rx="14" fill="#FFFFFF"/>
+      <circle cx="342" cy="222" r="16" fill="#FFF1E5"/>
+      <rect x="306" y="248" width="72" height="10" rx="5" fill="#D9E7FB"/>
+      <rect x="414" y="194" width="100" height="80" rx="14" fill="#FFFFFF"/>
+      <circle cx="464" cy="222" r="16" fill="#E6F8EE"/>
+      <rect x="430" y="248" width="68" height="10" rx="5" fill="#D9E7FB"/>
+    </g>
+
+    <rect x="162" y="290" width="352" height="68" rx="14" fill="#FFFFFF"/>
+    <rect x="182" y="308" width="120" height="12" rx="6" fill="#D9E7FB"/>
+    <rect x="182" y="330" width="180" height="10" rx="5" fill="#EDF2FA"/>
+    <rect x="420" y="312" width="74" height="26" rx="13" fill="#FFCA51"/>
+  </g>
+</svg>

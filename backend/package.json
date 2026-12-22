@@ -1,0 +1,19 @@
+{
+  "name": "jifunzeai-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local API and learning data service for JifunzeAI",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^5.1.0"
+  }
+}

@@ -1,0 +1,9 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#102B55"/>
+  <path d="M92 155 Q170 120 250 170 L250 375 Q170 325 92 355Z" fill="#FFFFFF"/>
+  <path d="M420 155 Q340 120 262 170 L262 375 Q340 325 420 355Z" fill="#CBE7FF"/>
+  <path d="M256 170 L256 375" stroke="#398BFF" stroke-width="12"/>
+  <circle cx="360" cy="105" r="42" fill="#FFCE54"/>
+  <path d="M340 105 L355 120 L382 88" fill="none" stroke="#102B55" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="256" y="445" font-family="Arial" font-size="43" font-weight="bold" fill="white" text-anchor="middle">JIFUNZE</text>
+</svg>

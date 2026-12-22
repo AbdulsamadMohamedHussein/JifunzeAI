@@ -1,0 +1,202 @@
+import { ArrowLeft, Headphones, MapPin, Star, WifiOff, Wifi } from "lucide-react";
+import { useEffect, useState } from "react";
+
+import PracticePaper from "../components/practice/PracticePaper";
+import LearningCard from "../components/ui/LearningCard";
+import LessonImage from "../components/ui/LessonImage";
+import PageIntro from "../components/ui/PageIntro";
+import { getLessonGroups } from "../modules/content";
+import { getLessonImage, getMapLink } from "../modules/images";
+
+// Learning areas that need a blank writing sheet next to the lesson cards.
+const PRACTICE_SLUGS = new Set(["writing", "mathematics"]);
+
+const PRACTICE_CAPTIONS = {
+  writing: "Trace the guide, then write it again on your own.",
+  mathematics: "Write the number or the sum on your paper."
+};
+
+export default function LessonPage({
+  module,
+  lessons,
+  loading,
+  error,
+  onSpeak,
+  onComplete,
+  completing
+}) {
+  const [selectedLesson, setSelectedLesson] = useState(null);
+  const [guideIndex, setGuideIndex] = useState(0);
+
+  useEffect(() => {
+    setSelectedLesson(null);
+  }, [module?.slug]);
+
+  useEffect(() => {
+    setGuideIndex(0);
+  }, [selectedLesson?.id]);
+
+  if (!module) return null;
+
+  const groups = selectedLesson ? getLessonGroups(selectedLesson.slug) : [];
+  const content = groups.flatMap((group) => group.items);
+  const showPractice = Boolean(selectedLesson) && PRACTICE_SLUGS.has(module.slug);
+  const guides = content.length > 0
+    ? content.map((item) => item[0])
+    : selectedLesson ? [selectedLesson.title] : [];
+  const activeGuide = guides[guideIndex] || guides[0] || "Aa";
+  const mapLink = selectedLesson ? getMapLink(selectedLesson.slug) : null;
+
+  return (
+    <section>
+      {selectedLesson ? (
+        <>
+          <button type="button" className="back-btn" onClick={() => setSelectedLesson(null)}>
+            <ArrowLeft size={16} aria-hidden="true" /> Back to {module.name}
+          </button>
+
+          <PageIntro
+            eyebrow="LET'S LEARN TOGETHER"
+            title={`${selectedLesson.icon} ${selectedLesson.title}`}
+            description={selectedLesson.description}
+          />
+
+          <LessonImage
+            className="lesson-hero"
+            src={getLessonImage(selectedLesson.slug)}
+            alt={selectedLesson.title}
+            emoji={selectedLesson.icon}
+          />
+
+          <div className="lesson-meta">
+            <span className="meta-chip age">Ages {selectedLesson.ageMin}–{selectedLesson.ageMax}</span>
+            <span className="meta-chip">Level {selectedLesson.difficulty}</span>
+            <span className="meta-chip">{selectedLesson.durationMinutes} min</span>
+            <span className={`meta-chip ${selectedLesson.isOfflineReady ? "offline" : "online"}`}>
+              {selectedLesson.isOfflineReady
+                ? <><WifiOff size={13} aria-hidden="true" /> Works offline</>
+                : <><Wifi size={13} aria-hidden="true" /> Needs lesson download</>}
+            </span>
+            {mapLink && (
+              <a className="meta-chip map-chip" href={mapLink.url} target="_blank" rel="noreferrer">
+                <MapPin size={13} aria-hidden="true" /> Open {mapLink.place} in Google Maps
+              </a>
+            )}
+          </div>
+
+          {showPractice && (
+            <>
+              <div className="guide-row" role="group" aria-label="Choose what to practise">
+                <span className="guide-row-label">
+                  {module.slug === "mathematics" ? "Practise:" : "Trace:"}
+                </span>
+                {guides.map((guide, index) => (
+                  <button
+                    key={guide}
+                    type="button"
+                    className={`guide-chip ${index === guideIndex ? "active" : ""}`}
+                    onClick={() => {
+                      setGuideIndex(index);
+                      onSpeak({ label: guide });
+                    }}
+                  >
+                    {guide}
+                  </button>
+                ))}
+              </div>
+
+              <PracticePaper guide={activeGuide} caption={PRACTICE_CAPTIONS[module.slug]} />
+            </>
+          )}
+
+          {content.length > 0 ? (
+            groups.map((group) => (
+              <section className="lesson-group" key={group.title || "all"}>
+                {group.title && (
+                  <div className="group-head">
+                    <h2>
+                      <span aria-hidden="true">{group.emoji}</span> {group.title}
+                      <span className="group-count">{group.items.length}</span>
+                    </h2>
+                    {group.description && <p>{group.description}</p>}
+                  </div>
+                )}
+                <div className="learning-grid">
+                  {group.items.map((item) => (
+                    <LearningCard key={item[0]} item={item} onSpeak={onSpeak} />
+                  ))}
+                </div>
+              </section>
+            ))
+          ) : (
+            <p className="empty-state">
+              The pictures and activities for this lesson arrive in the next development
+              phase. You can still listen to the lesson title.
+            </p>
+          )}
+
+          <button
+            type="button"
+            className="primary-btn complete-btn"
+            disabled={completing}
+            onClick={() => onComplete(selectedLesson)}
+          >
+            <Star size={17} aria-hidden="true" />
+            {completing ? "Saving your star…" : "I finished this lesson"}
+          </button>
+        </>
+      ) : (
+        <>
+          <PageIntro
+            eyebrow="LET'S LEARN TOGETHER"
+            title={`${module.name} ${module.emoji}`}
+            description={module.description}
+          />
+
+          <div className="tip">
+            <Headphones size={16} aria-hidden="true" /> Tap a lesson to open it, then tap any
+            card to hear the word.
+          </div>
+
+          {loading && <p className="empty-state">Loading lessons…</p>}
+
+          {!loading && error && (
+            <p className="empty-state error" role="alert">{error}</p>
+          )}
+
+          {!loading && !error && lessons.length === 0 && (
+            <p className="empty-state">No lessons in this area yet.</p>
+          )}
+
+          {!loading && !error && lessons.length > 0 && (
+            <div className="learning-grid">
+              {lessons.map((lesson) => (
+                <button
+                  type="button"
+                  key={lesson.id}
+                  className="lesson-card"
+                  onClick={() => {
+                    setSelectedLesson(lesson);
+                    onSpeak({ label: lesson.title, detail: lesson.description });
+                  }}
+                >
+                  <LessonImage
+                    className="card-photo"
+                    src={getLessonImage(lesson.slug)}
+                    alt={lesson.title}
+                    emoji={lesson.icon}
+                  />
+                  <h3>{lesson.title}</h3>
+                  <p>{lesson.description}</p>
+                  <span className="lesson-card-meta">
+                    Ages {lesson.ageMin}–{lesson.ageMax} · Level {lesson.difficulty}
+                  </span>
+                </button>
+              ))}
+            </div>
+          )}
+        </>
+      )}
+    </section>
+  );
+}

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="300" viewBox="0 0 1600 300" role="img" aria-label="Child safety first: parent controlled, no adverts, no chat rooms, minimal data">
+  <defs>
+    <linearGradient id="sg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#102B55"/>
+      <stop offset="100%" stop-color="#0A1E3C"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1600" height="300" fill="url(#sg)"/>
+  <circle cx="1470" cy="30" r="180" fill="#3FBF7F" opacity="0.12"/>
+  <circle cx="90" cy="290" r="150" fill="#7FB6FF" opacity="0.1"/>
+
+  <text x="80" y="86" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="34" font-weight="800" fill="#FFFFFF">Built for children first</text>
+  <text x="80" y="122" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="19" fill="#9FC3F5">Safety is a product feature in JifunzeAI, not an afterthought.</text>
+
+  <g font-family="Segoe UI, Helvetica, Arial, sans-serif">
+    <g transform="translate(80, 160)">
+      <rect width="340" height="96" rx="18" fill="#FFFFFF" opacity="0.08"/>
+      <circle cx="42" cy="34" r="16" fill="#3FBF7F" opacity="0.9"/>
+      <text x="72" y="40" font-size="18" font-weight="800" fill="#FFFFFF">Parent controlled</text>
+      <text x="28" y="72" font-size="15" fill="#B9D2F4">PIN gate, time limits, mic permission off by default</text>
+    </g>
+    <g transform="translate(452, 160)">
+      <rect width="340" height="96" rx="18" fill="#FFFFFF" opacity="0.08"/>
+      <circle cx="42" cy="34" r="16" fill="#FFCA51"/>
+      <text x="72" y="40" font-size="18" font-weight="800" fill="#FFFFFF">Nothing to sell</text>
+      <text x="28" y="72" font-size="15" fill="#B9D2F4">No adverts, no chat rooms, no strangers</text>
+    </g>
+    <g transform="translate(824, 160)">
+      <rect width="340" height="96" rx="18" fill="#FFFFFF" opacity="0.08"/>
+      <circle cx="42" cy="34" r="16" fill="#7FB6FF"/>
+      <text x="72" y="40" font-size="18" font-weight="800" fill="#FFFFFF">Minimal data</text>
+      <text x="28" y="72" font-size="15" fill="#B9D2F4">A first name and an age — nothing more</text>
+    </g>
+    <g transform="translate(1196, 160)">
+      <rect width="324" height="96" rx="18" fill="#FFFFFF" opacity="0.08"/>
+      <circle cx="42" cy="34" r="16" fill="#FFFFFF"/>
+      <text x="72" y="40" font-size="18" font-weight="800" fill="#FFFFFF">Works offline</text>
+      <text x="28" y="72" font-size="15" fill="#B9D2F4">Photos and lessons live on the device</text>
+    </g>
+  </g>
+</svg>
