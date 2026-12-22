@@ -3,7 +3,6 @@
 <img src="docs/banners/hero.svg" alt="JifunzeAI — Learn. Read. Speak. Discover." width="100%" />
 
 <br />
-
 [![React](https://img.shields.io/badge/React-19-2F6FED?style=for-the-badge&logo=react&logoColor=white)](https://react.dev)
 [![Electron](https://img.shields.io/badge/Electron-39-102B55?style=for-the-badge&logo=electron&logoColor=white)](https://www.electronjs.org)
 [![Node](https://img.shields.io/badge/Node.js-22%2B-3FBF7F?style=for-the-badge&logo=node.js&logoColor=white)](https://nodejs.org)
@@ -49,6 +48,22 @@ JifunzeAI teaches reading, writing, speaking, good manners, Kenyan and world kno
 <td align="center"><sub><b>Speaking Academy</b> — real students, not stock symbols</sub></td>
 <td align="center"><sub><b>Listen and say it</b> — one short sentence, normal and slow voice, then repeat</sub></td>
 </tr>
+<tr><td colspan="2">&nbsp;</td></tr>
+<tr>
+<td width="50%"><img src="docs/screenshots/ai-teacher.jpg" alt="AI Teacher: four topics chosen by the child" /></td>
+<td width="50%"><img src="docs/screenshots/ai-answer.jpg" alt="A kind correction: The lion roars. The cow says moo." /></td>
+</tr>
+<tr>
+<td align="center"><sub><b>AI teacher</b> — four conversations, spoken aloud, no microphone</sub></td>
+<td align="center"><sub><b>Kind correction</b> — a wrong tap teaches, it never shows a red cross</sub></td>
+</tr>
+<tr><td colspan="2">&nbsp;</td></tr>
+<tr>
+<td colspan="2"><img src="docs/screenshots/kiswahili.jpg" alt="The same app in Kiswahili: MASOMO YANGU, A - Asali, B - Bata, Ch - Chai" /></td>
+</tr>
+<tr>
+<td colspan="2" align="center"><sub><b>Kiswahili</b> — the whole interface and all 29 lessons, with English as a fallback</sub></td>
+</tr>
 </table>
 
 </div>
@@ -86,6 +101,8 @@ Most learning apps for this age group are built for fast internet, a tablet and 
 | Speaking to the AI teacher | ✅ four scripted, offline conversations with voice |
 
 ## The AI teacher
+
+<img src="docs/banners/ai.svg" alt="The friendly teacher" width="100%" />
 
 The teacher is a **scripted conversation**, not a generative model. That is a deliberate safety choice for a 4–7 year old: it cannot invent a sentence, ask for personal information, or go off-topic.
 

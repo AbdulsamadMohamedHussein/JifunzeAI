@@ -42,14 +42,14 @@
 
   <!-- Feature chips -->
   <g font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="19" font-weight="700">
-    <rect x="100" y="452" width="196" height="50" rx="25" fill="#FFFFFF" opacity="0.12"/>
-    <text x="126" y="484" fill="#FFFFFF">React + Electron</text>
-    <rect x="312" y="452" width="150" height="50" rx="25" fill="#FFFFFF" opacity="0.12"/>
-    <text x="338" y="484" fill="#FFFFFF">SQLite local</text>
-    <rect x="478" y="452" width="176" height="50" rx="25" fill="#FFFFFF" opacity="0.12"/>
-    <text x="504" y="484" fill="#FFFFFF">Works offline</text>
-    <rect x="670" y="452" width="150" height="50" rx="25" fill="#FFFFFF" opacity="0.12"/>
-    <text x="696" y="484" fill="#FFFFFF">AI-ready</text>
+    <rect x="100" y="452" width="150" height="50" rx="25" fill="#FFFFFF" opacity="0.12"/>
+    <text x="126" y="484" fill="#FFFFFF">29 lessons</text>
+    <rect x="266" y="452" width="214" height="50" rx="25" fill="#FFFFFF" opacity="0.12"/>
+    <text x="292" y="484" fill="#FFFFFF">152 real photos</text>
+    <rect x="496" y="452" width="196" height="50" rx="25" fill="#FFFFFF" opacity="0.12"/>
+    <text x="522" y="484" fill="#FFFFFF">EN &amp; Kiswahili</text>
+    <rect x="708" y="452" width="150" height="50" rx="25" fill="#FFFFFF" opacity="0.12"/>
+    <text x="734" y="484" fill="#FFFFFF">AI teacher</text>
   </g>
 
   <!-- App preview -->
