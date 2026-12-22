@@ -5,20 +5,21 @@ import LessonImage from "../ui/LessonImage";
 import { getItemImage } from "../../modules/images";
 
 /**
- * Speaking lessons need a different rhythm from the picture lessons: one short
- * sentence at a time, heard first and then repeated. The picture beside the
- * sentence carries the meaning so a child who cannot read yet still understands
- * what is being said.
+ * Speaking and manners lessons need a different rhythm from the picture
+ * lessons: one short sentence at a time, heard first and then repeated. The
+ * picture beside the sentence carries the meaning so a child who cannot read
+ * yet still understands what is being said.
+ *
+ * `invert` matters for lessons where the label names the topic ("Wash your
+ * hands", "Meeting someone") and the detail is the sentence to say out loud.
  */
-export default function SentenceStep({ lesson, items, photo, speak, onNext, t = () => "" }) {
+export default function SentenceStep({ items, photo, speak, onNext, invert = false, t = () => "" }) {
   const [index, setIndex] = useState(0);
   const item = items[index] || items[0] || ["", "", ""];
   const isLast = index >= items.length - 1;
 
-  // In the Conversations lesson the label names the situation ("Meeting
-  // someone") and the detail is the sentence the child should repeat.
-  const sentence = lesson?.slug === "conversations" ? item[1] : item[0];
-  const hint = lesson?.slug === "conversations" ? item[0] : item[1];
+  const sentence = invert ? item[1] : item[0];
+  const hint = invert ? item[0] : item[1];
   const picture = getItemImage(item[0]);
 
   useEffect(() => {

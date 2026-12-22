@@ -101,13 +101,13 @@ export default function LessonPlayer({ lesson, items, category, studentId, speak
         )}
 
         {step === "listen" && (
-          category === "speaking" ? (
+          category === "speaking" || category === "manners" ? (
             <SentenceStep
-              lesson={lesson}
               items={items}
               photo={getLessonImage(lesson.slug)}
               speak={speak}
               onNext={next}
+              invert={category === "manners" || lesson.slug === "conversations"}
               t={t}
             />
           ) : (

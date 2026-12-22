@@ -289,6 +289,18 @@ Status legend: ✅ done · ▶ next · ☐ planned
   window for a square, a pyramid for a triangle, a tomato for red, a banana for
   yellow — instead of flat colour swatches.
 
+### Sentence practice (done)
+
+- Speaking and manners lessons use `SentenceStep` instead of the picture grid:
+  one short sentence at a time, a photograph that carries the meaning, the
+  sentence spoken automatically when it appears, a normal and a slow voice, and
+  Previous / Next with "Sentence 1 of 5".
+- The label is the sentence in Greetings and Polite Words ("Good morning!").
+  In Conversations and in every Manners lesson the label names the topic
+  ("Wash your hands", "Meeting someone"), so the player reads the detail —
+  "Use soap and water for 20 seconds." — and shows the topic as a small
+  uppercase heading.
+
 ### Known gaps after Stage F
 
 - Kiswahili lesson text is a first pass written in-house; a native-speaker
