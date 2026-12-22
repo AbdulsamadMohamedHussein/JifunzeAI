@@ -40,6 +40,15 @@ JifunzeAI teaches reading, writing, speaking, good manners, Kenyan and world kno
 <td align="center"><sub><b>Even the alphabet</b> — every card is a photograph, not an emoji</sub></td>
 <td align="center"><sub><b>Manners and hygiene</b> — hand washing, toothbrush, bath, clothes and clean water</sub></td>
 </tr>
+<tr><td colspan="2">&nbsp;</td></tr>
+<tr>
+<td width="50%"><img src="docs/screenshots/speaking-area.jpg" alt="Speaking Academy with photographs of young students" /></td>
+<td width="50%"><img src="docs/screenshots/sentence-step.jpg" alt="Listen and say it: one short sentence at a time with a normal and a slow voice" /></td>
+</tr>
+<tr>
+<td align="center"><sub><b>Speaking Academy</b> — real students, not stock symbols</sub></td>
+<td align="center"><sub><b>Listen and say it</b> — one short sentence, normal and slow voice, then repeat</sub></td>
+</tr>
 </table>
 
 </div>

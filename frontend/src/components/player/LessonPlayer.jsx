@@ -1,4 +1,6 @@
 import { useMemo, useState } from "react";
+
+import SentenceStep from "./SentenceStep";
 import { X } from "lucide-react";
 
 import { buildLessonPlan, starsFor } from "../../modules/activities";
@@ -98,7 +100,20 @@ export default function LessonPlayer({ lesson, items, category, studentId, speak
           />
         )}
 
-        {step === "listen" && <ListenStep items={items} speak={speak} onNext={next} t={t} />}
+        {step === "listen" && (
+          category === "speaking" ? (
+            <SentenceStep
+              lesson={lesson}
+              items={items}
+              photo={getLessonImage(lesson.slug)}
+              speak={speak}
+              onNext={next}
+              t={t}
+            />
+          ) : (
+            <ListenStep items={items} speak={speak} onNext={next} t={t} />
+          )
+        )}
 
         {step === "practise" && (
           <PractiseStep plan={plan} speak={speak} onAnswer={handleAnswer} onNext={next} t={t} />

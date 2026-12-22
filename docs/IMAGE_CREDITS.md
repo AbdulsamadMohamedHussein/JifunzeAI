@@ -27,9 +27,9 @@ while staying sharp on a laptop screen.
 | fruits-vegetables.jpg | https://en.wikipedia.org/wiki/Apple |
 | everyday-objects.jpg | https://en.wikipedia.org/wiki/Chair |
 | transport.jpg | https://en.wikipedia.org/wiki/Bus |
-| greetings.jpg | https://en.wikipedia.org/wiki/Greeting |
-| polite-words.jpg | https://en.wikipedia.org/wiki/Handshake |
-| conversations.jpg | https://en.wikipedia.org/wiki/Conversation |
+| greetings.jpg | https://en.wikipedia.org/wiki/Kindergarten |
+| polite-words.jpg | https://en.wikipedia.org/wiki/Preschool |
+| conversations.jpg | https://en.wikipedia.org/wiki/Primary_school |
 | kindness.jpg | https://en.wikipedia.org/wiki/Kindness |
 | sharing.jpg | https://en.wikipedia.org/wiki/Sharing |
 | hygiene.jpg | https://en.wikipedia.org/wiki/Hand_washing |
