@@ -5,8 +5,10 @@ import AppFooter from "./components/layout/AppFooter";
 import AppHeader from "./components/layout/AppHeader";
 import AppSidebar from "./components/layout/AppSidebar";
 import ContentToolbar from "./components/layout/ContentToolbar";
+import ErrorBoundary from "./components/ui/ErrorBoundary";
 import Notice from "./components/ui/Notice";
 import { useBackendStatus } from "./hooks/useBackendStatus";
+import { useHomeSummary } from "./hooks/useHomeSummary";
 import { useLessons } from "./hooks/useLessons";
 import { useSpeech } from "./hooks/useSpeech";
 import { useStudent } from "./hooks/useStudent";
@@ -28,9 +30,11 @@ export default function App() {
   const [summary, setSummary] = useState(null);
   const [categories, setCategories] = useState([]);
   const [savingProgress, setSavingProgress] = useState(false);
+  const [focusLessonId, setFocusLessonId] = useState(null);
 
   const activeModule = getModule(page);
   const { lessons, loading, error: lessonError } = useLessons(activeModule?.slug, Boolean(activeModule) && online);
+  const { home, loading: homeLoading, refresh: refreshHome } = useHomeSummary(student?.id, online);
 
   useEffect(() => {
     if (!online) return;
@@ -65,9 +69,9 @@ export default function App() {
     );
   }, [search]);
 
-  const handleSpeak = useCallback(({ label, detail }) => {
+  const handleSpeak = useCallback(({ label, detail }, options) => {
     const spoken = detail ? `${label}. ${detail}` : label;
-    if (!speak(spoken)) {
+    if (!speak(spoken, options)) {
       setNotice({
         message: "This device cannot play sounds. Please read the words together with an adult.",
         tone: "warning"
@@ -75,13 +79,14 @@ export default function App() {
     }
   }, [speak]);
 
-  const handleNavigate = useCallback((target) => {
+  const handleNavigate = useCallback((target, lessonId = null) => {
     setPage(target);
     setSearch("");
     setNotice(null);
+    setFocusLessonId(lessonId);
   }, []);
 
-  async function handleComplete(lesson) {
+  async function handleComplete(lesson, stars = 1) {
     if (!student) return;
 
     setSavingProgress(true);
@@ -90,11 +95,15 @@ export default function App() {
       await api.recordProgress({
         studentId: student.id,
         lessonId: lesson.id,
-        stars: 1,
+        stars: Math.min(Math.max(stars, 1), 3),
         completed: true
       });
-      setNotice({ message: `Wonderful work, ${student.name}! You earned a star ⭐`, tone: "success" });
+      setNotice({
+        message: `Wonderful work, ${student.name}! You earned ${stars} star${stars === 1 ? "" : "s"} ⭐`,
+        tone: "success"
+      });
       await loadSummary(student.id);
+      await refreshHome();
     } catch (apiError) {
       setNotice({ message: apiError.message, tone: "warning" });
     } finally {
@@ -142,34 +151,41 @@ export default function App() {
 
           <Notice message={notice?.message} tone={notice?.tone} onDismiss={() => setNotice(null)} />
 
-          {page === HOME_PAGE && (
-            <HomePage
-              student={student}
-              modules={filteredModules}
-              categoryCounts={categoryCounts}
-              stars={stars}
-              completedLessons={summary?.stats?.completedLessons ?? 0}
-              searchActive={Boolean(search.trim())}
-              onNavigate={handleNavigate}
-              onSpeak={handleSpeak}
-            />
-          )}
+          <ErrorBoundary key={page}>
+            {page === HOME_PAGE && (
+              <HomePage
+                student={student}
+                home={home}
+                loading={homeLoading}
+                modules={filteredModules}
+                categoryCounts={categoryCounts}
+                stars={stars}
+                completedLessons={summary?.stats?.completedLessons ?? 0}
+                searchActive={Boolean(search.trim())}
+                onNavigate={handleNavigate}
+                onSpeak={handleSpeak}
+                onContinue={(entry) => handleNavigate(entry.category, entry.lessonId)}
+              />
+            )}
 
-          {page === AI_TEACHER_PAGE && (
-            <AITeacherPage onNavigate={handleNavigate} onSpeak={handleSpeak} />
-          )}
+            {page === AI_TEACHER_PAGE && (
+              <AITeacherPage onNavigate={handleNavigate} onSpeak={handleSpeak} />
+            )}
 
-          {activeModule && (
-            <LessonPage
-              module={activeModule}
-              lessons={lessons}
-              loading={loading}
-              error={lessonError}
-              completing={savingProgress}
-              onSpeak={handleSpeak}
-              onComplete={handleComplete}
-            />
-          )}
+            {activeModule && (
+              <LessonPage
+                module={activeModule}
+                lessons={lessons}
+                loading={loading}
+                error={lessonError}
+                completing={savingProgress}
+                studentId={student.id}
+                initialLessonId={focusLessonId}
+                onSpeak={handleSpeak}
+                onComplete={handleComplete}
+              />
+            )}
+          </ErrorBoundary>
 
           <AppFooter />
         </main>

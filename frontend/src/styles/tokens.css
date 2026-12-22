@@ -45,4 +45,28 @@
 
   --topbar-height: 76px;
   --sidebar-width: 232px;
+
+  /* Type scale */
+  --text-xs: 11px;
+  --text-sm: 12px;
+  --text-base: 14px;
+  --text-md: 16px;
+  --text-lg: 19px;
+  --text-xl: 24px;
+  --text-2xl: 30px;
+  --text-3xl: 38px;
+
+  /* Motion: short, soft and optional (see prefers-reduced-motion in app.css) */
+  --motion-fast: 140ms;
+  --motion-base: 220ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Focus ring used by every interactive element */
+  --focus-ring: 0 0 0 3px rgba(47, 111, 237, 0.35);
+
+  /* Elevated surfaces and brand gradients */
+  --radius-xl: 28px;
+  --gradient-brand: linear-gradient(135deg, #12376b 0%, #2f6fed 100%);
+  --gradient-warm: linear-gradient(135deg, #fff3d1 0%, #ffe7a8 100%);
+  --gradient-sky: linear-gradient(160deg, #eef5ff 0%, #dcebff 100%);
 }

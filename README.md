@@ -52,15 +52,18 @@ Most learning apps for this age group are built for fast internet, a tablet and 
 | --- | --- |
 | Onboarding (first name + age 4–7) | ✅ working |
 | Nine learning areas, 29 lessons | ✅ seeded in SQLite |
+| Learning home (level, streak, daily goal, Continue Learning) | ✅ working |
+| Five-step lesson player (discover → listen → practise → challenge → celebrate) | ✅ working |
 | Real photographs | ✅ 81 photos bundled offline |
 | Picture lessons (animals, fruits, objects, transport) | ✅ domestic / wild grouping |
 | Pronunciation guides | ✅ e.g. `EL-uh-fuhnt`, `KROK-uh-dyle` |
 | Practice paper with tracing guide (Writing, Maths) | ✅ canvas, finger / pen / mouse |
 | Stars, completion and learner summary | ✅ saved locally per learner |
+| Attempt-level records for parent reports | ✅ `learning_attempts` table |
 | Online / offline indicator | ✅ live health badge |
 | Kenya lessons → Google Maps | ✅ opens in the default browser |
 | Speaking to the AI teacher | 🚧 Phase 9 |
-| Parent dashboard and PIN | 🚧 Phase 10 |
+| Parent dashboard and PIN | 🚧 next stage |
 
 <img src="docs/banners/safety.svg" alt="Child safety first" width="100%" />
 
@@ -119,9 +122,11 @@ SQLite via Node's built-in `node:sqlite` — no native module, so packaging neve
 | `GET` | `/api/lessons?category=reading` | Lessons, optionally per area |
 | `GET` | `/api/lessons/:id` | One lesson |
 | `POST` | `/api/students` | Create a learner profile |
+| `GET` | `/api/students/:id/home` | Level, streak, today's goal, lesson to continue |
 | `GET` | `/api/students/:id/summary` | Stars, completions, recent activity |
 | `POST` | `/api/progress` | Record or repeat a lesson |
 | `GET` | `/api/progress/:studentId` | Full progress history |
+| `POST` | `/api/attempts` | Record one answer inside the lesson player |
 
 Errors always answer `{ "error": { "message", "code" } }`; stack traces stay in the local log.
 

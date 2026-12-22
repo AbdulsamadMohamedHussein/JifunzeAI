@@ -51,6 +51,8 @@ export const api = {
   createStudent: (student) => request("/students", { method: "POST", body: student }),
   student: (id) => request(`/students/${id}`),
   studentSummary: (id) => request(`/students/${id}/summary`),
+  studentHome: (id) => request(`/students/${id}/home`),
+  recordAttempt: (attempt) => request("/attempts", { method: "POST", body: attempt }),
   recordProgress: (entry) => request("/progress", { method: "POST", body: entry }),
   progress: (studentId) => request(`/progress/${studentId}`)
 };

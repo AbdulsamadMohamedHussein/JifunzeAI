@@ -1,6 +1,9 @@
 const { getDatabase, execute, query, transaction } = require("./connection");
 
-const migrations = [require("./migrations/001_core_schema")];
+const migrations = [
+  require("./migrations/001_core_schema"),
+  require("./migrations/002_learning_attempts")
+];
 
 /**
  * Applies every migration that has not been recorded yet.

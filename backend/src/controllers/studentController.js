@@ -17,4 +17,9 @@ function getStudentSummary(req, res) {
   res.json(studentService.getStudentSummary(id));
 }
 
-module.exports = { createStudent, getStudent, getStudentSummary };
+function getStudentHome(req, res) {
+  const id = requireRouteId(req.params.id, { field: "Learner" });
+  res.json(studentService.getStudentHome(id));
+}
+
+module.exports = { createStudent, getStudent, getStudentSummary, getStudentHome };

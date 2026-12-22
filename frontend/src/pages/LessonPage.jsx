@@ -1,6 +1,7 @@
-import { ArrowLeft, Headphones, MapPin, Star, WifiOff, Wifi } from "lucide-react";
+import { ArrowLeft, Headphones, MapPin, Play, Star, WifiOff, Wifi } from "lucide-react";
 import { useEffect, useState } from "react";
 
+import LessonPlayer from "../components/player/LessonPlayer";
 import PracticePaper from "../components/practice/PracticePaper";
 import LearningCard from "../components/ui/LearningCard";
 import LessonImage from "../components/ui/LessonImage";
@@ -23,18 +24,29 @@ export default function LessonPage({
   error,
   onSpeak,
   onComplete,
-  completing
+  completing,
+  studentId,
+  initialLessonId
 }) {
   const [selectedLesson, setSelectedLesson] = useState(null);
   const [guideIndex, setGuideIndex] = useState(0);
+  const [playing, setPlaying] = useState(false);
 
   useEffect(() => {
     setSelectedLesson(null);
+    setPlaying(false);
   }, [module?.slug]);
 
   useEffect(() => {
     setGuideIndex(0);
   }, [selectedLesson?.id]);
+
+  // "Continue learning" on the home screen opens the exact lesson.
+  useEffect(() => {
+    if (!initialLessonId) return;
+    const match = lessons.find((lesson) => lesson.id === initialLessonId);
+    if (match) setSelectedLesson(match);
+  }, [initialLessonId, lessons]);
 
   if (!module) return null;
 
@@ -46,6 +58,23 @@ export default function LessonPage({
     : selectedLesson ? [selectedLesson.title] : [];
   const activeGuide = guides[guideIndex] || guides[0] || "Aa";
   const mapLink = selectedLesson ? getMapLink(selectedLesson.slug) : null;
+
+  if (selectedLesson && playing) {
+    return (
+      <LessonPlayer
+        lesson={selectedLesson}
+        items={content}
+        category={module.slug}
+        studentId={studentId}
+        speak={(text, options) => onSpeak({ label: text }, options)}
+        onExit={() => setPlaying(false)}
+        onFinish={(stars) => {
+          setPlaying(false);
+          onComplete(selectedLesson, stars);
+        }}
+      />
+    );
+  }
 
   return (
     <section>
@@ -83,6 +112,10 @@ export default function LessonPage({
               </a>
             )}
           </div>
+
+          <button type="button" className="primary-btn start-btn" onClick={() => setPlaying(true)}>
+            <Play size={17} aria-hidden="true" /> Start this lesson
+          </button>
 
           {showPractice && (
             <>

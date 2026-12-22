@@ -78,4 +78,144 @@ function getStudentSummary(id) {
   };
 }
 
-module.exports = { getStudent, createStudent, getStudentSummary };
+// Learning levels shown on the home screen. Stars are the only currency, and
+// children never lose a level for making a mistake.
+const LEVELS = [
+  { level: 1, name: "Little Explorer", stars: 0 },
+  { level: 2, name: "Curious Learner", stars: 5 },
+  { level: 3, name: "Clever Discoverer", stars: 15 },
+  { level: 4, name: "Young Champion", stars: 30 }
+];
+
+function dayKey(date) {
+  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+}
+
+/** Consecutive learning days ending today (or yesterday, so a streak survives the night). */
+function countStreak(dayStrings) {
+  const days = new Set(dayStrings);
+  if (days.size === 0) return { days: 0, activeToday: false };
+
+  const today = new Date();
+  const cursor = new Date(today);
+
+  if (!days.has(dayKey(cursor))) {
+    cursor.setDate(cursor.getDate() - 1);
+    if (!days.has(dayKey(cursor))) return { days: 0, activeToday: false };
+  }
+
+  const activeToday = days.has(dayKey(today));
+  let total = 0;
+
+  while (days.has(dayKey(cursor))) {
+    total += 1;
+    cursor.setDate(cursor.getDate() - 1);
+  }
+
+  return { days: total, activeToday };
+}
+
+function getLevel(stars) {
+  const current = LEVELS.filter((entry) => stars >= entry.stars).pop() || LEVELS[0];
+  const next = LEVELS.find((entry) => entry.stars > stars) || null;
+
+  return {
+    level: current.level,
+    name: current.name,
+    starsIntoLevel: stars - current.stars,
+    nextName: next ? next.name : null,
+    starsToNextLevel: next ? next.stars - stars : 0
+  };
+}
+
+/**
+ * Everything the learning home needs in one request: greeting data, level,
+ * streak, today's goal and the lesson to continue.
+ */
+function getStudentHome(id) {
+  const student = getStudent(id);
+
+  const totals = queryOne(`
+    SELECT
+      COALESCE(SUM(stars), 0) AS stars,
+      COALESCE(SUM(CASE WHEN status = 'completed' THEN 1 ELSE 0 END), 0) AS completedLessons,
+      COALESCE(SUM(CASE WHEN status = 'in_progress' THEN 1 ELSE 0 END), 0) AS inProgressLessons
+    FROM progress
+    WHERE student_id = ?
+  `, [id]);
+
+  const totalLessons = queryOne("SELECT COUNT(*) AS total FROM lessons").total;
+
+  const continueLearning = queryOne(`
+    SELECT
+      p.lesson_id AS lessonId,
+      l.slug,
+      l.title,
+      l.icon,
+      l.duration_minutes AS durationMinutes,
+      c.slug AS category,
+      c.name AS categoryName,
+      p.status,
+      p.stars,
+      p.last_activity_at AS lastActivityAt
+    FROM progress p
+    JOIN lessons l ON l.id = p.lesson_id
+    JOIN lesson_categories c ON c.id = l.category_id
+    WHERE p.student_id = ?
+    ORDER BY p.last_activity_at DESC
+    LIMIT 1
+  `, [id]);
+
+  const days = query(`
+    SELECT DISTINCT date(last_activity_at, 'localtime') AS day
+    FROM progress
+    WHERE student_id = ?
+    ORDER BY day DESC
+  `, [id]).map((row) => row.day);
+
+  const lessonsToday = queryOne(`
+    SELECT COUNT(*) AS total
+    FROM progress
+    WHERE student_id = ? AND date(last_activity_at, 'localtime') = date('now', 'localtime')
+  `, [id]).total;
+
+  const minutesToday = Math.round(queryOne(`
+    SELECT COALESCE(SUM(duration_seconds), 0) AS seconds
+    FROM learning_sessions
+    WHERE student_id = ? AND date(started_at, 'localtime') = date('now', 'localtime')
+  `, [id]).seconds / 60);
+
+  // The area with the fewest completed lessons is recommended next, so the
+  // child keeps a balanced curriculum instead of replaying one favourite.
+  const recommendation = queryOne(`
+    SELECT c.slug, c.name, COUNT(p.id) AS completed
+    FROM lesson_categories c
+    LEFT JOIN lessons l ON l.category_id = c.id
+    LEFT JOIN progress p
+      ON p.lesson_id = l.id AND p.student_id = ? AND p.status = 'completed'
+    GROUP BY c.id
+    ORDER BY completed ASC, c.sort_order ASC
+    LIMIT 1
+  `, [id]);
+
+  return {
+    student,
+    stats: {
+      stars: totals.stars,
+      completedLessons: totals.completedLessons,
+      inProgressLessons: totals.inProgressLessons,
+      totalLessons
+    },
+    level: getLevel(totals.stars),
+    streak: countStreak(days),
+    today: {
+      lessons: lessonsToday,
+      minutes: minutesToday,
+      goalLessons: 1
+    },
+    continueLearning,
+    recommendation: recommendation || null
+  };
+}
+
+module.exports = { getStudent, createStudent, getStudentSummary, getStudentHome };

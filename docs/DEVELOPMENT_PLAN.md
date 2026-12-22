@@ -150,6 +150,41 @@ Status legend: ✅ done · ▶ next · ☐ planned
   Domestic animals (12) and Wild animals (18), using the grouped content shape
   `{ groups: [{ title, emoji, items }] }` that `getLessonGroups()` normalises.
 
+### Stage A — Learning home and design system (done)
+
+- Tokens extended: type scale, motion, focus ring, brand gradients, `--radius-xl`.
+- `GET /api/students/:id/home` returns level, streak, today's goal and the lesson
+  to continue in one request (`studentService.getStudentHome`). Dates are compared
+  with `date(..., 'localtime')` because timestamps are stored in UTC.
+- New home: level pill, greeting, Continue Learning, streak, daily goal ring,
+  recommendation (area with the fewest completed lessons), learning areas, achievement.
+- `HeroScene` SVG replaces emoji as the home artwork; `GoalRing`, `ErrorBoundary`
+  and loading skeletons added. Reduced-motion and `:focus-visible` rules added.
+- `useStudent` now re-validates the saved profile against the database, so a stale
+  profile after a database reset returns to onboarding instead of empty screens.
+- The Alphabet hero photograph was swapped for letter blocks (the Wikipedia
+  "Alphabet" lead image was a glyph specimen, not suitable for children).
+
+### Stage B — Shared lesson player (done)
+
+- `buildLessonPlan()` turns any lesson's content into five steps:
+  discover → listen → practise → challenge → celebrate.
+- Activities adapt to the content: picture lessons use photo → name (practise) and
+  name → photo (challenge); text-only lessons use matching letter/number tiles; the
+  Writing and Mathematics areas practise on the tracing paper instead.
+- Answers are stored in `learning_attempts` (migration `002_learning_attempts`) via
+  `POST /api/attempts`, which is what the parent report will read later.
+- Stars: 1 for finishing, 2 for 60% or more correct, 3 for 90% or more.
+- Every step has speech (normal and slow) and feedback never scolds a child.
+
+### Known gaps after Stage B
+
+- Some photographs are weak for teaching (the goat is photographed from behind).
+  A photography/illustration review is still outstanding.
+- Lesson content is still in `frontend/src/modules/content.js`; moving it into
+  `learning_activities` is Stage D.
+- No tests yet; verification is manual plus short API checks.
+
 ### Known gaps to close later
 
 - Brand assets: a real `assets/jifunzeai.ico` (256×256) is required for the
