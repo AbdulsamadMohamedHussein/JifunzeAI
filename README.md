@@ -31,6 +31,15 @@ JifunzeAI teaches reading, writing, speaking, good manners, Kenyan and world kno
 <td align="center"><sub><b>Picture lessons</b> — 30 animals, real photographs, written pronunciation, domestic vs wild</sub></td>
 <td align="center"><sub><b>World Explorer</b> — every learning area is data-driven and photo-backed</sub></td>
 </tr>
+<tr><td colspan="2">&nbsp;</td></tr>
+<tr>
+<td width="50%"><img src="docs/screenshots/alphabet-cards.jpg" alt="My First Alphabet lesson with a real photograph on every letter card" /></td>
+<td width="50%"><img src="docs/screenshots/hygiene-cards.jpg" alt="Personal Hygiene lesson with photographs for hand washing, brushing teeth, bathing and clean water" /></td>
+</tr>
+<tr>
+<td align="center"><sub><b>Even the alphabet</b> — every card is a photograph, not an emoji</sub></td>
+<td align="center"><sub><b>Manners and hygiene</b> — hand washing, toothbrush, bath, clothes and clean water</sub></td>
+</tr>
 </table>
 
 </div>
@@ -104,7 +113,7 @@ JifunzeAI/
 │  │  └─ server.js           migrations → seed → listen → graceful shutdown
 │  ├─ test/                  api.test.js · parent.test.js
 │  └─ testlib/               throwaway database + request helper
-├─ scripts/                  export-content.mjs · export-content-sw.mjs
+├─ scripts/                  export-content.mjs · export-content-sw.mjs · fetch-item-photos.mjs
 ├─ desktop/main.cjs          Electron window, API process, child-safety policy
 ├─ docs/                     DEVELOPMENT_PLAN.md · IMAGE_CREDITS.md · banners/
 └─ assets/                   brand assets
