@@ -18,6 +18,10 @@ const path = require("node:path");
 process.env.NODE_ENV = "test";
 process.env.DATA_DIR = mkdtempSync(path.join(os.tmpdir(), "jifunzeai-test-"));
 
+// Never let a test reach the real OpenAI API, even if this machine has a key in
+// backend/.env. The online teacher is tested through its pure helpers instead.
+process.env.OPENAI_API_KEY = "";
+
 const { migrate } = require("../src/database/migrate");
 const { seed } = require("../src/database/seed");
 const { createApp } = require("../src/app");

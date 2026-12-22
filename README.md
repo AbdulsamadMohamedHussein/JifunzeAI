@@ -96,6 +96,21 @@ The teacher is a **scripted conversation**, not a generative model. That is a de
 
 No microphone, no free text, no network call, no profile of the child's answers beyond the local attempt log.
 
+### Optional online mode
+
+Off by default. The scripted teacher is the product; the online one is a small opt-in extra for parents who want it.
+
+1. Copy [`backend/.env.example`](backend/.env.example) to `backend/.env` (git-ignored).
+2. Add your own key: `OPENAI_API_KEY=...`. Never commit it — this repository is public.
+3. Restart the API, then in the parent area switch **AI teacher** on for that child.
+4. The AI Teacher page shows **"My idea for today"**: one of the 29 existing lessons, chosen by the model, with two short sentences of encouragement in the child's language.
+
+**What leaves the machine:** the lesson list and the child's language. No name, no age, no answers, no audio, no microphone.
+
+**Guard rails:** the reply must name a lesson that exists in our own table, must not contain a question mark, links, markdown, or more than 220 characters — otherwise it is thrown away and the scripted teacher is used. One request per child every 10 minutes is cached server-side to keep cost near zero.
+
+Turn the setting off and the app is exactly as offline as before.
+
 <img src="docs/banners/safety.svg" alt="Child safety first" width="100%" />
 
 ## Child safety

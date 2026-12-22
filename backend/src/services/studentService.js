@@ -132,6 +132,20 @@ function getLevel(stars) {
  * Everything the learning home needs in one request: greeting data, level,
  * streak, today's goal and the lesson to continue.
  */
+/**
+ * The online teacher is opt-in per child: the parent area writes
+ * `ai_chat_enabled`, and the setting alone is not enough — the key must also
+ * exist on this computer.
+ */
+function isAiChatEnabled(id) {
+  const row = queryOne(
+    "SELECT ai_chat_enabled AS enabled FROM parental_settings WHERE student_id = ?",
+    [id]
+  );
+
+  return Boolean(row?.enabled);
+}
+
 function getStudentHome(id) {
   const student = getStudent(id);
 
@@ -214,8 +228,12 @@ function getStudentHome(id) {
       goalLessons: 1
     },
     continueLearning,
-    recommendation: recommendation || null
+    recommendation: recommendation || null,
+    ai: {
+      enabled: isAiChatEnabled(id),
+      configured: require("./aiService").isConfigured()
+    }
   };
 }
 
-module.exports = { getStudent, createStudent, getStudentSummary, getStudentHome };
+module.exports = { getStudent, createStudent, getStudentSummary, getStudentHome, isAiChatEnabled };

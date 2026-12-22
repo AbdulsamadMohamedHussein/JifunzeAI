@@ -1,6 +1,7 @@
 const router = require("express").Router();
 
 const attemptController = require("../controllers/attemptController");
+const aiController = require("../controllers/aiController");
 const healthController = require("../controllers/healthController");
 const lessonController = require("../controllers/lessonController");
 const parentController = require("../controllers/parentController");
@@ -23,6 +24,10 @@ router.post("/progress", progressController.recordProgress);
 router.get("/progress/:studentId", progressController.listProgress);
 
 router.post("/attempts", attemptController.recordAttempt);
+
+// Optional online teacher. Off unless a parent enabled it for that child and
+// OPENAI_API_KEY exists in backend/.env; otherwise the scripted teacher is used.
+router.post("/ai/suggest", aiController.suggest);
 
 // Parent area: the PIN is hashed with scrypt and every data route needs the
 // short-lived session token returned by /parents/unlock.

@@ -319,6 +319,21 @@ Status legend: ✅ done · ▶ next · ☐ planned
   topic loses a step, a question or correction is missing in either language, or
   a question is repeated.
 
+#### Optional online mode (opt-in, off by default)
+
+- `POST /api/ai/suggest` is the only route that talks to OpenAI. It is refused
+  with `403 AI_DISABLED` unless the parent switched `ai_chat_enabled` on for that
+  child, and with `503 AI_NOT_CONFIGURED` when `OPENAI_API_KEY` is missing.
+- The model may only choose one existing lesson and write two sentences. Its
+  answer is discarded — and the scripted teacher used instead — if the lesson id
+  is unknown, the text contains a question mark, a link, markdown, or is longer
+  than 220 characters. See `resolveSuggestion` in `services/aiService.js`.
+- Only the lesson catalogue and the language leave the machine; no name, age,
+  answers or audio are sent. One suggestion per child per ten minutes is cached.
+- The key lives in `backend/.env`, which git ignores; `backend/.env.example`
+  documents the variable. Tests force `OPENAI_API_KEY=""` so the suite never
+  spends money or depends on the network.
+
 ### Known gaps after Stage F
 
 - Kiswahili lesson text is a first pass written in-house; a native-speaker

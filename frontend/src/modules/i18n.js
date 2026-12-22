@@ -184,6 +184,8 @@ const EN = {
   "teacher.done": "Well done! That was a lovely talk.",
   "teacher.score": "You answered {correct} of {total} questions well.",
   "teacher.again": "Another topic",
+  "teacher.idea": "My idea for today",
+  "teacher.openLesson": "Open this lesson",
   "teacher.back": "Back to lessons",
   "teacher.privacy": "I only use words prepared for you. No microphone, no internet, no adverts.",
 
@@ -365,6 +367,8 @@ const SW = {
   "teacher.done": "Vizuri sana! Mlikuwa na mazungumzo mazuri.",
   "teacher.score": "Umejibu vizuri maswali {correct} kati ya {total}.",
   "teacher.again": "Mada nyingine",
+  "teacher.idea": "Wazo langu la leo",
+  "teacher.openLesson": "Fungua somo hili",
   "teacher.back": "Rudi kwenye masomo",
   "teacher.privacy": "Natumia maneno yaliyoandaliwa kwa ajili yako pekee. Hakuna maikrofoni, hakuna intaneti, hakuna matangazo.",
 

@@ -1,6 +1,7 @@
 import { CheckCircle2, ChevronRight, Gauge, RotateCcw, ShieldCheck, Sparkles, Volume2 } from "lucide-react";
 import { useEffect, useState } from "react";
 
+import { api } from "../services/api";
 import { TEACHER_TOPICS, isRight, lineIn, teacherScript } from "../modules/teacher";
 
 /**
@@ -9,12 +10,47 @@ import { TEACHER_TOPICS, isRight, lineIn, teacherScript } from "../modules/teach
  * microphone, no free text and no network call, so nothing unexpected can reach
  * a 4–7 year old.
  */
-export default function AITeacherPage({ onNavigate, onSpeak, language = "en", t = () => "" }) {
+export default function AITeacherPage({
+  onNavigate,
+  onSpeak,
+  language = "en",
+  studentId,
+  ai = {},
+  t = () => ""
+}) {
   const [topicId, setTopicId] = useState("");
   const [index, setIndex] = useState(0);
   const [feedback, setFeedback] = useState(null);
   const [correct, setCorrect] = useState(0);
   const [finished, setFinished] = useState(false);
+  const [idea, setIdea] = useState(null);
+
+  // Only when the parent switched it on AND this computer has a key. Any
+  // failure simply leaves the scripted teacher in place, with no error shown to
+  // the child.
+  const teacherOnline = Boolean(ai.enabled && ai.configured);
+
+  useEffect(() => {
+    if (!teacherOnline || !studentId) return undefined;
+
+    let cancelled = false;
+
+    api.ai
+      .suggest({ studentId, language })
+      .then((value) => {
+        if (cancelled) return;
+        setIdea(value);
+        onSpeak({ label: value.encouragement });
+      })
+      .catch(() => {
+        if (!cancelled) setIdea(null);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [teacherOnline, studentId, language]);
 
   const steps = topicId ? teacherScript(topicId) : [];
   const step = steps[index] || null;
@@ -86,6 +122,35 @@ export default function AITeacherPage({ onNavigate, onSpeak, language = "en", t 
 
       {!topic && (
         <>
+          {idea && (
+            <article className="teacher-idea">
+              <span className="sentence-eyebrow">
+                {t("teacher.idea")}
+                {idea.area ? ` · ${idea.area}` : ""}
+              </span>
+              <h2>{idea.title}</h2>
+              <p>&ldquo;{idea.encouragement}&rdquo;</p>
+
+              <div className="teacher-idea-actions">
+                <button
+                  type="button"
+                  className="icon-btn"
+                  aria-label={t("speak.hearIt")}
+                  onClick={() => onSpeak({ label: idea.encouragement })}
+                >
+                  <Volume2 size={15} />
+                </button>
+                <button
+                  type="button"
+                  className="primary-btn"
+                  onClick={() => onNavigate(idea.category, idea.lessonId)}
+                >
+                  {t("teacher.openLesson")} <ChevronRight size={16} aria-hidden="true" />
+                </button>
+              </div>
+            </article>
+          )}
+
           <p className="teacher-ask">{t("teacher.pick")}</p>
 
           <div className="teacher-topics">

@@ -21,6 +21,10 @@ const allowedOrigins = (process.env.CORS_ORIGINS || "http://127.0.0.1:5173,http:
   .map((origin) => origin.trim())
   .filter(Boolean);
 
+// The optional online teacher. The key lives only in backend/.env, which git
+// ignores, and is never sent to the browser.
+const openaiApiKey = (process.env.OPENAI_API_KEY || "").trim();
+
 module.exports = {
   nodeEnv,
   isProduction,
@@ -29,6 +33,9 @@ module.exports = {
   dataDir,
   databaseFile: path.join(dataDir, "jifunzeai.db"),
   allowedOrigins,
+  openaiApiKey,
+  openaiModel: process.env.OPENAI_MODEL || "gpt-4o-mini",
+  openaiBaseUrl: process.env.OPENAI_BASE_URL || "https://api.openai.com/v1",
   serveFrontend: process.env.SERVE_FRONTEND === "true" || isProduction,
   frontendDist: path.join(PROJECT_ROOT, "frontend", "dist"),
   version: require("../../package.json").version

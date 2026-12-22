@@ -207,6 +207,8 @@ export default function App() {
                 onNavigate={handleNavigate}
                 onSpeak={handleSpeak}
                 language={language}
+                studentId={student.id}
+                ai={home?.ai}
                 t={t}
               />
             )}

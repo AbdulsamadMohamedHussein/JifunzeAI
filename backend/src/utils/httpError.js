@@ -25,6 +25,14 @@ class HttpError extends Error {
   static locked(message = "Too many attempts. Please wait and try again.", code = "LOCKED") {
     return new HttpError(429, message, code);
   }
+
+  static forbidden(message = "That is not allowed for this learner.", code = "FORBIDDEN") {
+    return new HttpError(403, message, code);
+  }
+
+  static serviceUnavailable(message = "That helper is not available right now.", code = "UNAVAILABLE") {
+    return new HttpError(503, message, code);
+  }
 }
 
 module.exports = HttpError;

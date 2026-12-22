@@ -57,6 +57,9 @@ export const api = {
   studentSummary: (id) => request(`/students/${id}/summary`),
   studentHome: (id) => request(`/students/${id}/home`),
   recordAttempt: (attempt) => request("/attempts", { method: "POST", body: attempt }),
+  ai: {
+    suggest: (payload) => request("/ai/suggest", { method: "POST", body: payload })
+  },
   parents: {
     status: () => request("/parents/status"),
     setPin: (pin) => request("/parents/pin", { method: "POST", body: { pin } }),
