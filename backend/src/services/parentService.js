@@ -55,7 +55,7 @@ function requirePinFormat(pin) {
   }
 }
 
-function setPin(pin) {
+function writePin(pin) {
   requirePinFormat(pin);
 
   const parent = getOrCreateParent();
@@ -68,6 +68,20 @@ function setPin(pin) {
   return { pinIsSet: true };
 }
 
+/**
+ * First-run only. Once a PIN exists it can only be replaced by someone who
+ * knows it, otherwise a child could simply reset the parent gate.
+ */
+function setPin(pin) {
+  const parent = getOrCreateParent();
+
+  if (parent.pinHash) {
+    throw HttpError.conflict("A parent PIN already exists. Enter it to change it.", "PIN_ALREADY_SET");
+  }
+
+  return writePin(pin);
+}
+
 function changePin(currentPin, nextPin) {
   const parent = getOrCreateParent();
 
@@ -75,7 +89,7 @@ function changePin(currentPin, nextPin) {
     throw HttpError.badRequest("The current PIN is not correct.", "PIN_INCORRECT");
   }
 
-  return setPin(nextPin);
+  return writePin(nextPin);
 }
 
 function createSession(parentId) {
@@ -189,12 +203,17 @@ function studentStats(studentId) {
       accuracy: attempts.total === 0 ? null : Math.round((attempts.correct / attempts.total) * 100)
     },
     strengths: strengths.map((row) => ({ name: row.name, completed: row.completed })),
-    needsPractice: needsPractice.map((row, index) => ({
-      name: row.name,
-      attempts: row.attempts,
-      accuracy: Math.round((row.correct / row.attempts) * 100),
-      key: `skill-${index}`
-    }))
+    // Only areas that actually need work: a perfect score is never "needs practice",
+    // even when it happens to be the child's only data point.
+    needsPractice: needsPractice
+      .map((row) => ({
+        name: row.name,
+        attempts: row.attempts,
+        accuracy: Math.round((row.correct / row.attempts) * 100)
+      }))
+      .filter((row) => row.accuracy < 90)
+      .slice(0, 2)
+      .map((row, index) => ({ ...row, key: `skill-${index}` }))
   };
 }
 

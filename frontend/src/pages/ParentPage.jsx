@@ -223,6 +223,98 @@ function StudentCard({ student, token, onSaved }) {
   );
 }
 
+function ChangePinForm({ token, onClose, onChanged }) {
+  const [currentPin, setCurrentPin] = useState("");
+  const [nextPin, setNextPin] = useState("");
+  const [repeatPin, setRepeatPin] = useState("");
+  const [message, setMessage] = useState("");
+  const [busy, setBusy] = useState(false);
+
+  async function submit(event) {
+    event.preventDefault();
+
+    if (nextPin.length < 4 || nextPin.length > 6) {
+      setMessage("Use 4 to 6 digits.");
+      return;
+    }
+    if (nextPin !== repeatPin) {
+      setMessage("The two new PINs do not match.");
+      return;
+    }
+
+    setBusy(true);
+    setMessage("");
+
+    try {
+      await api.parents.changePin(currentPin, nextPin);
+      setMessage("PIN changed.");
+      setCurrentPin("");
+      setNextPin("");
+      setRepeatPin("");
+      onChanged?.();
+    } catch (error) {
+      setMessage(error.message);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <form className="parent-student parent-pin-form" onSubmit={submit}>
+      <h2>Change the parent PIN</h2>
+      <p className="parent-muted">Enter the PIN you use today, then choose a new one.</p>
+
+      <div className="parent-settings">
+        <label className="field inline">
+          <span>Current PIN</span>
+          <input
+            type="password"
+            inputMode="numeric"
+            autoComplete="off"
+            maxLength={6}
+            value={currentPin}
+            onChange={(event) => setCurrentPin(event.target.value.replace(/\D/g, ""))}
+          />
+        </label>
+
+        <label className="field inline">
+          <span>New PIN</span>
+          <input
+            type="password"
+            inputMode="numeric"
+            autoComplete="off"
+            maxLength={6}
+            value={nextPin}
+            onChange={(event) => setNextPin(event.target.value.replace(/\D/g, ""))}
+          />
+        </label>
+
+        <label className="field inline">
+          <span>Repeat new PIN</span>
+          <input
+            type="password"
+            inputMode="numeric"
+            autoComplete="off"
+            maxLength={6}
+            value={repeatPin}
+            onChange={(event) => setRepeatPin(event.target.value.replace(/\D/g, ""))}
+          />
+        </label>
+      </div>
+
+      <div className="parent-save">
+        <button type="submit" className="primary-btn" disabled={busy}>
+          {busy ? "Saving…" : "Save new PIN"}
+        </button>
+        <button type="button" className="back-btn" onClick={onClose}>
+          Close
+        </button>
+        {message && <span className="parent-muted" role="status">{message}</span>}
+      </div>
+    </form>
+  );
+}
+
 export default function ParentPage({ onExit }) {
   const [status, setStatus] = useState(null);
   const [pin, setPin] = useState("");
@@ -231,6 +323,7 @@ export default function ParentPage({ onExit }) {
   const [busy, setBusy] = useState(false);
   const [token, setToken] = useState("");
   const [overview, setOverview] = useState(null);
+  const [showPinForm, setShowPinForm] = useState(false);
 
   useEffect(() => {
     api.parents
@@ -329,6 +422,9 @@ export default function ParentPage({ onExit }) {
         </div>
 
         <div className="parent-head-actions">
+          <button type="button" className="secondary-btn" onClick={() => setShowPinForm((open) => !open)}>
+            <ShieldCheck size={15} aria-hidden="true" /> PIN
+          </button>
           <button type="button" className="secondary-btn" onClick={lock}>
             <Lock size={15} aria-hidden="true" /> Lock
           </button>
@@ -337,6 +433,10 @@ export default function ParentPage({ onExit }) {
           </button>
         </div>
       </header>
+
+      {showPinForm && (
+        <ChangePinForm token={token} onClose={() => setShowPinForm(false)} />
+      )}
 
       {overview?.students?.length ? (
         overview.students.map((student) => (

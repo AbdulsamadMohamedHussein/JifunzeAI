@@ -3,21 +3,21 @@ import { ShieldCheck } from "lucide-react";
 import PageIntro from "../components/ui/PageIntro";
 
 const PROMPTS = [
-  { label: "📖 Help me read", target: "reading" },
-  { label: "🗣️ Help me speak", target: "speaking" },
-  { label: "🖼️ Show me objects", target: "pictures" },
-  { label: "💚 Teach me manners", target: "manners" }
+  { key: "ai.read", target: "reading" },
+  { key: "ai.speak", target: "speaking" },
+  { key: "ai.objects", target: "pictures" },
+  { key: "ai.manners", target: "manners" }
 ];
 
-export default function AITeacherPage({ onNavigate, onSpeak }) {
+export default function AITeacherPage({ onNavigate, onSpeak, t = () => "" }) {
   return (
     <section className="ai-page">
       <div className="robot-large" aria-hidden="true">🤖</div>
 
       <PageIntro
-        eyebrow="YOUR FRIENDLY LEARNING COMPANION"
-        title="Hello, little learner!"
-        description="I am your JifunzeAI teacher. I can help you practise words, reading and speaking."
+        eyebrow={t("ai.eyebrow")}
+        title={t("ai.title")}
+        description={t("ai.description")}
       />
 
       <div className="ai-options">
@@ -26,18 +26,19 @@ export default function AITeacherPage({ onNavigate, onSpeak }) {
             key={prompt.target}
             type="button"
             onClick={() => {
-              onSpeak({ label: prompt.label.replace(/^\S+\s/, "") });
+              const label = t(prompt.key);
+              onSpeak({ label: label.replace(/^\S+\s/, "") });
               onNavigate(prompt.target);
             }}
           >
-            {prompt.label}
+            {t(prompt.key)}
           </button>
         ))}
       </div>
 
       <p className="tip" style={{ display: "flex", gap: 8, alignItems: "center", justifyContent: "center" }}>
         <ShieldCheck size={16} aria-hidden="true" />
-        The talking AI teacher arrives in Phase 9. Until then, a parent or teacher stays in charge.
+        {t("ai.comingSoon")}
       </p>
     </section>
   );

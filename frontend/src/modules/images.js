@@ -122,7 +122,27 @@ const ITEM_IMAGES = {
   swala: "/images/animals/gazelle.jpg",
   mbuni: "/images/animals/ostrich.jpg",
   heroe: "/images/animals/flamingo.jpg",
-  fisi: "/images/animals/hyena.jpg"
+  fisi: "/images/animals/hyena.jpg",
+
+  // Kiswahili labels for fruits, vegetables, objects and transport.
+  tofaa: "/images/items/apple.jpg",
+  ndizi: "/images/items/banana.jpg",
+  embe: "/images/items/mango.jpg",
+  karoti: "/images/items/carrot.jpg",
+  mchicha: "/images/items/spinach.jpg",
+  nyanya: "/images/items/tomato.jpg",
+  kiti: "/images/items/chair.jpg",
+  meza: "/images/items/table.jpg",
+  kikombe: "/images/items/cup.jpg",
+  kitanda: "/images/items/bed.jpg",
+  kitabu: "/images/items/book.jpg",
+  mlango: "/images/items/door.jpg",
+  gari: "/images/items/car.jpg",
+  basi: "/images/items/bus.jpg",
+  baiskeli: "/images/items/bicycle.jpg",
+  treni: "/images/items/train.jpg",
+  ndege: "/images/items/aeroplane.jpg",
+  meli: "/images/items/ship.jpg"
 };
 
 /** Turns "Aeroplane", "Bicycle!" or "Red apple" into a lookup key. */

@@ -5,7 +5,7 @@ import { AI_TEACHER_PAGE, NAV_ITEMS } from "../../modules/registry";
 export default function AppSidebar({ page, onNavigate, t = () => "" }) {
   return (
     <aside className="sidebar">
-      <div className="side-heading">MY LEARNING</div>
+      <div className="side-heading">{t("side.myLearning") || "MY LEARNING"}</div>
 
       {NAV_ITEMS.map((item) => {
         const Icon = item.icon;
@@ -29,10 +29,10 @@ export default function AppSidebar({ page, onNavigate, t = () => "" }) {
       <div className="side-bottom">
         <div className="teacher-card">
           <div className="teacher-avatar" aria-hidden="true">🤖</div>
-          <b>AI Teacher</b>
-          <small>Let&apos;s learn together!</small>
+          <b>{t("side.teacherName") || "AI Teacher"}</b>
+          <small>{t("side.teacherLine") || "Let's learn together!"}</small>
           <button type="button" onClick={() => onNavigate(AI_TEACHER_PAGE)}>
-            Meet your teacher <ChevronRight size={14} aria-hidden="true" />
+            {t("side.meetTeacher") || "Meet your teacher"} <ChevronRight size={14} aria-hidden="true" />
           </button>
         </div>
       </div>

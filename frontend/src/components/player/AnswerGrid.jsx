@@ -12,7 +12,7 @@ import { getItemImage } from "../../modules/images";
  * Feedback is immediate, spoken and never punishing: a wrong answer simply
  * reveals the right one and moves on.
  */
-export default function AnswerGrid({ rounds, mode, speak, onAnswer, onComplete }) {
+export default function AnswerGrid({ rounds, mode, speak, onAnswer, onComplete, t = () => "" }) {
   const [roundIndex, setRoundIndex] = useState(0);
   const [picked, setPicked] = useState(null);
   const startedAt = useRef(Date.now());
@@ -51,9 +51,9 @@ export default function AnswerGrid({ rounds, mode, speak, onAnswer, onComplete }
     setPicked(option);
 
     if (isCorrect) {
-      speak?.(`Yes! ${round.target[0]}. Well done.`);
+      speak?.(t("player.correctSay", { name: round.target[0] }));
     } else {
-      speak?.(`Good try. This is ${round.target[0]}.`);
+      speak?.(t("player.trySay", { name: round.target[0] }));
     }
 
     onAnswer?.({
@@ -68,10 +68,10 @@ export default function AnswerGrid({ rounds, mode, speak, onAnswer, onComplete }
       <div className="answer-prompt">
         <p className="answer-question">
           {photoMode
-            ? `Where is the ${round.target[0].toLowerCase()}?`
+            ? t("player.whereIs", { name: round.target[0] })
             : textMode
-              ? "Find the same one"
-              : "What is this?"}
+              ? t("player.findSame")
+              : t("player.whatIsThis")}
         </p>
 
         {photoMode && <span className="answer-word">{round.target[0]}</span>}
@@ -118,7 +118,7 @@ export default function AnswerGrid({ rounds, mode, speak, onAnswer, onComplete }
       </div>
 
       <p className="answer-progress">
-        Question {roundIndex + 1} of {rounds.length}
+        {t("player.questionCount", { current: roundIndex + 1, total: rounds.length })}
       </p>
     </div>
   );

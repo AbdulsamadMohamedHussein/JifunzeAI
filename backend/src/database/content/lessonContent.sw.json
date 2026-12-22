@@ -1,237 +1,1119 @@
 {
+  "alphabet": [
+    [
+      "A - Asali",
+      "A inasema a. Asali huanza na A.",
+      "🍯",
+      null
+    ],
+    [
+      "B - Bata",
+      "B inasema b. Bata huanza na B.",
+      "🦆",
+      null
+    ],
+    [
+      "Ch - Chai",
+      "Ch inasema ch. Chai huanza na Ch.",
+      "☕",
+      null
+    ],
+    [
+      "D - Dada",
+      "D inasema d. Dada huanza na D.",
+      "👧",
+      null
+    ],
+    [
+      "E - Embe",
+      "E inasema e. Embe huanza na E.",
+      "🥭",
+      null
+    ],
+    [
+      "F - Farasi",
+      "F inasema f. Farasi huanza na F.",
+      "🐎",
+      null
+    ]
+  ],
+  "phonics": [
+    [
+      "Sss - Simba",
+      "Weka meno pamoja: sss.",
+      "🦁",
+      null
+    ],
+    [
+      "Mmm - Mwezi",
+      "Funga midomo yako: mmm.",
+      "🌙",
+      null
+    ],
+    [
+      "Ttt - Tembo",
+      "Gusa ulimi wako: ttt.",
+      "🐘",
+      null
+    ],
+    [
+      "P-a-k-a",
+      "Unganisha sauti: p - a - k - a. Paka!",
+      "🐱",
+      null
+    ],
+    [
+      "B-a-t-a",
+      "Unganisha sauti: b - a - t - a. Bata!",
+      "🦆",
+      null
+    ]
+  ],
+  "word-building": [
+    [
+      "PAKA",
+      "P - A - K - A hufanya PAKA.",
+      "🐱",
+      "PA-ka"
+    ],
+    [
+      "MBWA",
+      "M - B - W - A hufanya MBWA.",
+      "🐶",
+      null
+    ],
+    [
+      "JUA",
+      "J - U - A hufanya JUA.",
+      "☀️",
+      null
+    ],
+    [
+      "KITABU",
+      "K - I - T - A - B - U hufanya KITABU.",
+      "📚",
+      "ki-TA-bu"
+    ],
+    [
+      "MPIRA",
+      "M - P - I - R - A hufanya MPIRA.",
+      "⚽",
+      "MPI-ra"
+    ]
+  ],
+  "reading-practice": [
+    [
+      "Ninaona paka.",
+      "Nyoosha kidole kwa kila neno unaposoma.",
+      "🐱",
+      null
+    ],
+    [
+      "Jua lina joto.",
+      "Soma polepole na kwa uwazi.",
+      "☀️",
+      null
+    ],
+    [
+      "Begi langu ni jekundu.",
+      "Sema kila neno kwa sauti.",
+      "🎒",
+      null
+    ],
+    [
+      "Tunacheza na mpira.",
+      "Vizuri sana, endelea!",
+      "⚽",
+      null
+    ]
+  ],
+  "letter-tracing": [
+    [
+      "A a",
+      "Anza juu, shuka chini, kisha pita mstari.",
+      "🅰️",
+      null
+    ],
+    [
+      "B b",
+      "Mstari ulio wima, kisha tumbo mbili.",
+      "🅱️",
+      null
+    ],
+    [
+      "C c",
+      "Pinda kama mdomo unaotabasamu.",
+      "🌙",
+      null
+    ],
+    [
+      "D d",
+      "Mstari ulio wima, kisha tumbo moja kubwa.",
+      "🥁",
+      null
+    ],
+    [
+      "E e",
+      "Mstari mmoja chini na mitatu kwa mlalo.",
+      "🥚",
+      null
+    ]
+  ],
+  "number-writing": [
+    [
+      "1",
+      "Mstari mmoja kushuka, kama kijiti.",
+      "1️⃣",
+      null
+    ],
+    [
+      "2",
+      "Pinda na kisha teleza mstari.",
+      "2️⃣",
+      null
+    ],
+    [
+      "3",
+      "Matumbo mawili madogo, yakifungukia kushoto.",
+      "3️⃣",
+      null
+    ],
+    [
+      "4",
+      "Chini, mlalo na mstari mrefu.",
+      "4️⃣",
+      null
+    ],
+    [
+      "5",
+      "Tumbo dogo na kofia bapa.",
+      "5️⃣",
+      null
+    ]
+  ],
+  "sentence-building": [
+    [
+      "Ninaona paka.",
+      "Anza na herufi kubwa na maliza na nukta.",
+      "📝",
+      null
+    ],
+    [
+      "Jua lina joto.",
+      "Andika kila neno na nafasi katikati.",
+      "☀️",
+      null
+    ],
+    [
+      "Tunacheza na mpira.",
+      "Soma sentensi yako kwa mtu mzima.",
+      "⚽",
+      null
+    ]
+  ],
   "animals": {
     "groups": [
       {
-        "title": "Domestic animals",
+        "title": "Wanyama wa nyumbani",
         "emoji": "🏠",
-        "description": "Animals that live with people at home or on a farm.",
+        "description": "Wanyama wanaoishi na watu nyumbani au shambani.",
         "items": [
           [
             "Ng'ombe",
             "Mnyama wa shambani anayetupa maziwa.",
             "🐄",
-            "KOW"
+            "NG'O-mbe"
           ],
           [
             "Mbuzi",
             "Mnyama mdogo wa shambani mwenye pembe.",
             "🐐",
-            "GOHT"
+            "MBU-zi"
           ],
           [
             "Kondoo",
             "Mnyama mwenye sufu anayesema mee.",
             "🐑",
-            "SHEEP"
+            "KO-ndoo"
           ],
           [
             "Kuku",
             "Ndege wa shambani anayetupa mayai.",
             "🐔",
-            "CHIK-in"
+            "KU-ku"
           ],
           [
             "Mbwa",
             "Mnyama rafiki anayelinda nyumbani.",
             "🐕",
-            "DOG"
+            null
           ],
           [
             "Paka",
             "Mnyama laini anayekamata panya.",
             "🐈",
-            "KAT"
+            "PA-ka"
           ],
           [
             "Punda",
             "Mnyama mwenye nguvu anayebeba mizigo.",
             "🫏",
-            "DON-kee"
+            "PU-nda"
           ],
           [
             "Ngamia",
             "Mnyama mwenye nundu anayeishi sehemu kame.",
             "🐪",
-            "KAM-uhl"
+            "NGA-mia"
           ],
           [
             "Nguruwe",
             "Mnyama wa shambani mwenye mkia uliopinda.",
             "🐖",
-            "PIG"
+            "ngu-RU-we"
           ],
           [
             "Sungura",
             "Mnyama mdogo mwenye masikio marefu.",
             "🐇",
-            "RAB-it"
+            "su-NGU-ra"
           ],
           [
             "Bata",
             "Ndege anayeogelea na kusema kwaa.",
             "🦆",
-            "DUK"
+            "BA-ta"
           ],
           [
             "Farasi",
             "Mnyama mwepesi anayeweza kupandwa.",
             "🐎",
-            "HAWS"
+            "fa-RA-si"
           ]
         ]
       },
       {
-        "title": "Wild animals",
+        "title": "Wanyama wa mwitu",
         "emoji": "🌿",
-        "description": "Animals that live free in the bush, the savannah and the forest.",
+        "description": "Wanyama wanaoishi huru porini, savana na msituni.",
         "items": [
           [
             "Simba",
             "Mfalme wa wanyama.",
             "🦁",
-            "LY-uhn"
+            "SI-mba"
           ],
           [
             "Tembo",
             "Mnyama mkubwa mwenye mkonga mrefu.",
             "🐘",
-            "EL-uh-fuhnt"
+            "TE-mbo"
           ],
           [
             "Twiga",
             "Ana shingo ndefu sana.",
             "🦒",
-            "juh-RAFF"
+            "TWI-ga"
           ],
           [
             "Pundamilia",
             "Ana mistari myeusi na myeupe.",
             "🦓",
-            "ZEE-bruh"
+            "pu-nda-MI-lia"
           ],
           [
             "Kifaru",
             "Ana pembe imara puani.",
             "🦏",
-            "ry-NOSS-uh-rus"
+            "ki-FA-ru"
           ],
           [
             "Kiboko",
             "Mnyama mkubwa anayeishi mtoni.",
             "🦛",
-            "hip-uh-POT-uh-mus"
+            "ki-BO-ko"
           ],
           [
             "Duma",
             "Mnyama mwepesi kuliko wote ardhini.",
             "🐆",
-            "CHEE-tuh"
+            "DU-ma"
           ],
           [
             "Chui",
             "Paka mwenye madoadoa anayepanda miti.",
             "🐆",
-            "LEP-erd"
+            null
           ],
           [
             "Nyati",
             "Mnyama mwenye pembe zilizopinda.",
             "🐃",
-            "BUFF-uh-loh"
+            "NYA-ti"
           ],
           [
             "Tumbili",
             "Anapanda miti na anapenda ndizi.",
             "🐒",
-            "MUN-kee"
+            "tu-MBI-li"
           ],
           [
             "Nyani",
             "Tumbili mkubwa mwenye uso mrefu.",
             "🐒",
-            "buh-BOON"
+            "NYA-ni"
           ],
           [
             "Nyoka",
             "Anatambaa bila miguu.",
             "🐍",
-            "SNAYK"
+            "NYO-ka"
           ],
           [
             "Mamba",
             "Anajificha mtoni na ana meno makali.",
             "🐊",
-            "KROK-uh-dyle"
+            "MA-mba"
           ],
           [
             "Ngiri",
             "Nguruwe mwitu mwenye pembe mbili kubwa.",
             "🐗",
-            "WART-hog"
+            "NGI-ri"
           ],
           [
             "Swala",
             "Mnyama mdogo anayeruka kwa kasi.",
             "🦌",
-            "guh-ZEL"
+            "SWA-la"
           ],
           [
             "Mbuni",
             "Ndege mkubwa zaidi; hukimbia lakini hawezi kuruka.",
             "🦤",
-            "OS-trich"
+            "MBU-ni"
           ],
           [
             "Heroe",
             "Ndege waridi anayesimama majini.",
             "🦩",
-            "fluh-MING-goh"
+            "HE-roe"
           ],
           [
             "Fisi",
             "Mnyama mwitu mwenye mlio kama kicheko.",
             "🐺",
-            "hy-EE-nuh"
+            "FI-si"
           ]
         ]
       }
     ]
   },
-  "wildlife": [
+  "fruits-vegetables": [
     [
-      "Simba",
-      "Mfalme wa wanyama.",
+      "Tofaa",
+      "Tunda jekundu. Ni tamu.",
+      "🍎",
+      "TO-faa"
+    ],
+    [
+      "Ndizi",
+      "Tunda la njano. Tumbili wanapenda.",
+      "🍌",
+      "NDI-zi"
+    ],
+    [
+      "Embe",
+      "Tunda tamu la rangi ya machungwa.",
+      "🥭",
+      "E-mbe"
+    ],
+    [
+      "Karoti",
+      "Mboga ya rangi ya machungwa. Inatoa sauti unapouma.",
+      "🥕",
+      "ka-RO-ti"
+    ],
+    [
+      "Mchicha",
+      "Majani ya kijani yanayotupa nguvu.",
+      "🥬",
+      "MCHI-cha"
+    ],
+    [
+      "Nyanya",
+      "Mboga jekundu ya saladi yetu.",
+      "🍅",
+      "NYA-nya"
+    ]
+  ],
+  "everyday-objects": [
+    [
+      "Kiti",
+      "Tunakaa juu ya kiti.",
+      "🪑",
+      "KI-ti"
+    ],
+    [
+      "Meza",
+      "Tunaweka chakula chetu juu ya meza.",
+      "🍽️",
+      "ME-za"
+    ],
+    [
+      "Kikombe",
+      "Tunakunywa maji kwa kikombe.",
+      "☕",
+      "ki-KO-mbe"
+    ],
+    [
+      "Kitanda",
+      "Tunala juu ya kitanda.",
+      "🛏️",
+      "ki-TA-nda"
+    ],
+    [
+      "Kitabu",
+      "Tunasoma kitabu.",
+      "📚",
+      "ki-TA-bu"
+    ],
+    [
+      "Mlango",
+      "Tunafungua mlango kutoka nje.",
+      "🚪",
+      "MLA-ngo"
+    ]
+  ],
+  "transport": [
+    [
+      "Gari",
+      "Gari husafiri barabarani.",
+      "🚗",
+      "GA-ri"
+    ],
+    [
+      "Basi",
+      "Basi hubeba watu wengi.",
+      "🚌",
+      "BA-si"
+    ],
+    [
+      "Baiskeli",
+      "Baiskeli ina magurudumu mawili.",
+      "🚲",
+      "bai-SKE-li"
+    ],
+    [
+      "Treni",
+      "Treni husafiri juu ya reli.",
+      "🚆",
+      "TRE-ni"
+    ],
+    [
+      "Ndege",
+      "Ndege huruka angani.",
+      "✈️",
+      "NDE-ge"
+    ],
+    [
+      "Meli",
+      "Meli husafiri juu ya bahari.",
+      "🚢",
+      "ME-li"
+    ]
+  ],
+  "greetings": [
+    [
+      "Habari za asubuhi!",
+      "Sema hivi asubuhi.",
+      "🌅",
+      null
+    ],
+    [
+      "Habari za mchana!",
+      "Sema hivi baada ya adhuhuri.",
+      "☀️",
+      null
+    ],
+    [
+      "Habari za jioni!",
+      "Sema hivi jua linapozama.",
+      "🌆",
+      null
+    ],
+    [
+      "Habari yako?",
+      "Nzuri, asante.",
+      "🙂",
+      null
+    ],
+    [
+      "Jina lako nani?",
+      "Jina langu ni Amina.",
+      "👋",
+      null
+    ],
+    [
+      "Kwaheri!",
+      "Sema hivi unapoondoka.",
+      "👋",
+      null
+    ]
+  ],
+  "polite-words": [
+    [
+      "Tafadhali",
+      "Sema tafadhali unapoomba kitu.",
+      "🙏",
+      "ta-fa-DHA-li"
+    ],
+    [
+      "Asante",
+      "Sema asante mtu anapokusaidia.",
+      "💛",
+      "a-SA-nte"
+    ],
+    [
+      "Samahani",
+      "Sema hivi unapotaka mtu akusikilize.",
+      "✋",
+      "sa-ma-HA-ni"
+    ],
+    [
+      "Nisamehe",
+      "Sema hivi unapokosea.",
+      "💚",
+      "ni-sa-ME-he"
+    ],
+    [
+      "Karibu",
+      "Sema hivi mtu anapokushukuru.",
+      "😊",
+      "ka-RI-bu"
+    ],
+    [
+      "Wewe kwanza",
+      "Sema hivi unapomruhusu mtu apite kwanza.",
+      "🚪",
+      null
+    ]
+  ],
+  "conversations": [
+    [
+      "Kukutana na mtu",
+      "Habari! Jina lako nani?",
+      "🤝",
+      null
+    ],
+    [
+      "Kuomba maji",
+      "Tafadhali naomba maji kidogo?",
+      "💧",
+      null
+    ],
+    [
+      "Kuomba msaada",
+      "Samahani, unaweza kunisaidia?",
+      "🙋",
+      null
+    ],
+    [
+      "Kuomba msamaha",
+      "Samahani kwa kuchukua penseli yako.",
+      "✏️",
+      null
+    ],
+    [
+      "Kuaga",
+      "Kwaheri! Siku njema!",
+      "👋",
+      "KUA-ga"
+    ]
+  ],
+  "kindness": [
+    [
+      "Waheshimu wazazi",
+      "Wasikilize wazazi wako na useme kwa upole.",
+      "👨‍👩‍👧",
+      null
+    ],
+    [
+      "Waheshimu walimu",
+      "Mpe salamu mwalimu wako kwa tabasamu.",
+      "👩🏽‍🏫",
+      null
+    ],
+    [
+      "Waheshimu wazee",
+      "Mpe mzee kiti chako.",
+      "👵🏽",
+      null
+    ],
+    [
+      "Maneno ya upole",
+      "Maneno ya upole hufanya watu wafurahi.",
+      "💬",
+      null
+    ],
+    [
+      "Kusaidia",
+      "Saidia bila kuombwa.",
+      "🤲",
+      "ku-SAI-dia"
+    ]
+  ],
+  "sharing": [
+    [
+      "Shiriki vitu vyako vya kuchezea",
+      "Mruhusu rafiki acheze na kitu chako.",
+      "🧸",
+      null
+    ],
+    [
+      "Badilishana zamu",
+      "Subiri zamu yako, kisha mpe mwingine zamu.",
+      "🔄",
+      null
+    ],
+    [
+      "Fanyeni kazi pamoja",
+      "Mikono miwili ni bora kuliko mmoja.",
+      "🤝",
+      null
+    ],
+    [
+      "Mpongeze rafiki",
+      "Mshangilie rafiki yako.",
+      "👏",
+      null
+    ]
+  ],
+  "hygiene": [
+    [
+      "Osha mikono yako",
+      "Tumia sabuni na maji kwa sekunde ishirini.",
+      "🧼",
+      null
+    ],
+    [
+      "Piga mswaki meno yako",
+      "Piga mswaki asubuhi na usiku.",
+      "🪥",
+      null
+    ],
+    [
+      "Oga kila siku",
+      "Weka mwili wako safi kila siku.",
+      "🛁",
+      null
+    ],
+    [
+      "Nguo safi",
+      "Vaa nguo safi zinazonukia vizuri.",
+      "👕",
+      null
+    ],
+    [
+      "Maji safi",
+      "Kunywa maji safi kila wakati.",
+      "💧",
+      null
+    ]
+  ],
+  "safety": [
+    [
+      "Usalama barabarani",
+      "Shika mkono wa mtu mzima karibu na barabara.",
+      "🚦",
+      null
+    ],
+    [
+      "Watu usiowajua",
+      "Usiende popote na mtu usiyemjua.",
+      "🚫",
+      null
+    ],
+    [
+      "Dharura",
+      "Mwambie mtu mzima unayemwamini ikiwa hujisikii salama.",
+      "🆘",
+      "dha-RU-ra"
+    ],
+    [
+      "Mwambie mtu mzima",
+      "Mzazi au mwalimu anaweza kukusaidia kila wakati.",
+      "👨🏽‍🏫",
+      null
+    ]
+  ],
+  "kenya-symbols": [
+    [
+      "Mji mkuu",
+      "Nairobi ndio mji mkuu wa Kenya.",
+      "🏙️",
+      null
+    ],
+    [
+      "Bendera",
+      "Nyeusi, nyekundu na kijani pamoja na ngao ya shujaa.",
+      "🇰🇪",
+      "be-NDE-ra"
+    ],
+    [
+      "Mnyama wa taifa",
+      "Simba ni mnyama wa taifa la Kenya.",
       "🦁",
       null
     ],
     [
-      "Tembo",
-      "Mnyama mkubwa mwenye mkonga mrefu.",
-      "🐘",
+      "Ndege wa taifa",
+      "Ndege mwenye rangi ya zambarau na bluu.",
+      "🐦",
       null
     ],
     [
-      "Twiga",
-      "Ana shingo ndefu sana.",
-      "🦒",
+      "Lugha",
+      "Kiswahili na Kiingereza ni lugha za taifa.",
+      "🗣️",
+      "LU-gha"
+    ],
+    [
+      "Mlima mrefu zaidi",
+      "Mlima Kenya ni mrefu kuliko milima yote nchini Kenya.",
+      "🏔️",
       null
+    ]
+  ],
+  "counties": [
+    [
+      "Kaunti 47",
+      "Kenya ina kaunti arobaini na saba.",
+      "🗺️",
+      null
+    ],
+    [
+      "Kaunti ya Nairobi",
+      "Hapa ndipo mji mkuu unapatikana.",
+      "🏙️",
+      null
+    ],
+    [
+      "Kaunti ya Mombasa",
+      "Kaunti ya pwani kando ya Bahari ya Hindi.",
+      "🏖️",
+      null
+    ],
+    [
+      "Kaunti ya Kisumu",
+      "Kando ya Ziwa Victoria.",
+      "⛵",
+      null
+    ],
+    [
+      "Kaunti ya Nakuru",
+      "Nyumbani kwa heroe wa Ziwa Nakuru.",
+      "🦩",
+      null
+    ]
+  ],
+  "wildlife": [
+    [
+      "Simba",
+      "Hukimbia kwa kasi na huishi savana.",
+      "🦁",
+      "SI-mba"
+    ],
+    [
+      "Tembo",
+      "Mnyama mkubwa kuliko wote ardhini.",
+      "🐘",
+      "TE-mbo"
+    ],
+    [
+      "Twiga",
+      "Mnyama mrefu zaidi mwenye shingo ndefu.",
+      "🦒",
+      "TWI-ga"
     ],
     [
       "Pundamilia",
       "Ana mistari myeusi na myeupe.",
       "🦓",
-      null
+      "pu-nda-MI-lia"
     ],
     [
       "Kifaru",
       "Ana pembe imara puani.",
       "🦏",
-      null
+      "ki-FA-ru"
     ],
     [
       "Heroe",
       "Ndege waridi anayesimama majini.",
       "🦩",
+      "HE-roe"
+    ]
+  ],
+  "tourist-attractions": [
+    [
+      "Maasai Mara",
+      "Maarufu kwa simba na uhamaji wa nyumbu.",
+      "🦁",
+      null
+    ],
+    [
+      "Hifadhi ya Taifa ya Amboseli",
+      "Tembo wakiwa na Mlima Kilimanjaro nyuma yao.",
+      "🐘",
+      null
+    ],
+    [
+      "Pwani ya Diani",
+      "Mchanga mweupe pwani ya Kenya.",
+      "🏖️",
+      null
+    ],
+    [
+      "Mji Mkongwe wa Lamu",
+      "Mji wa zamani sana kando ya bahari.",
+      "🕌",
+      null
+    ],
+    [
+      "Ziwa Nakuru",
+      "Maelfu ya heroe waridi.",
+      "🦩",
+      null
+    ]
+  ],
+  "continents": [
+    [
+      "Afrika",
+      "Bara letu.",
+      "🌍",
+      "a-FRI-ka"
+    ],
+    [
+      "Asia",
+      "Bara kubwa kuliko yote.",
+      "🏯",
+      "A-sia"
+    ],
+    [
+      "Ulaya",
+      "Bara lenye nchi nyingi.",
+      "🏰",
+      "u-LA-ya"
+    ],
+    [
+      "Amerika Kaskazini",
+      "Nyumbani kwa miji mikubwa na makorongo.",
+      "🗽",
+      null
+    ],
+    [
+      "Amerika Kusini",
+      "Nyumbani kwa msitu wa Amazoni.",
+      "🌳",
+      null
+    ],
+    [
+      "Australia",
+      "Bara na nchi.",
+      "🦘",
+      "au-STRA-lia"
+    ],
+    [
+      "Antaktika",
+      "Bara lenye baridi zaidi.",
+      "🐧",
+      "a-nta-KTI-ka"
+    ]
+  ],
+  "oceans": [
+    [
+      "Bahari ya Pasifiki",
+      "Bahari kubwa kuliko zote duniani.",
+      "🌊",
+      null
+    ],
+    [
+      "Bahari ya Atlantiki",
+      "Kati ya Afrika, Ulaya na Amerika.",
+      "🌊",
+      null
+    ],
+    [
+      "Bahari ya Hindi",
+      "Bahari iliyo kando ya Kenya.",
+      "🌊",
+      null
+    ],
+    [
+      "Bahari ya Kusini",
+      "Inazunguka Antaktika.",
+      "❄️",
+      null
+    ],
+    [
+      "Bahari ya Aktiki",
+      "Karibu na Ncha ya Kaskazini.",
+      "🧊",
+      null
+    ]
+  ],
+  "countries-flags": [
+    [
+      "Kenya",
+      "Nairobi. Bendera nyeusi, nyekundu na kijani.",
+      "🇰🇪",
+      "KE-nya"
+    ],
+    [
+      "Uganda",
+      "Kampala. Bendera nyeusi, njano na nyekundu.",
+      "🇺🇬",
+      "u-GA-nda"
+    ],
+    [
+      "Tanzania",
+      "Dodoma. Bendera ya kijani, njano, nyeusi na bluu.",
+      "🇹🇿",
+      "ta-NZA-nia"
+    ],
+    [
+      "Afrika Kusini",
+      "Pretoria. Bendera ya rangi nyingi yenye umbo la Y.",
+      "🇿🇦",
+      null
+    ],
+    [
+      "Japani",
+      "Tokyo. Bendera nyeupe yenye duara jekundu.",
+      "🇯🇵",
+      "ja-PA-ni"
+    ]
+  ],
+  "counting": [
+    [
+      "Moja",
+      "1 - mpira mmoja.",
+      "1️⃣",
+      "MO-ja"
+    ],
+    [
+      "Mbili",
+      "2 - mipira miwili.",
+      "2️⃣",
+      "MBI-li"
+    ],
+    [
+      "Tatu",
+      "3 - mipira mitatu.",
+      "3️⃣",
+      "TA-tu"
+    ],
+    [
+      "Nne",
+      "4 - mipira minne.",
+      "4️⃣",
+      null
+    ],
+    [
+      "Tano",
+      "5 - mipira mitano.",
+      "5️⃣",
+      "TA-no"
+    ]
+  ],
+  "addition": [
+    [
+      "1 + 1 = 2",
+      "Moja na moja hufanya mbili.",
+      "➕",
+      null
+    ],
+    [
+      "2 + 1 = 3",
+      "Mbili na moja hufanya tatu.",
+      "➕",
+      null
+    ],
+    [
+      "2 + 2 = 4",
+      "Mbili na mbili hufanya nne.",
+      "➕",
+      null
+    ],
+    [
+      "3 + 2 = 5",
+      "Tatu na mbili hufanya tano.",
+      "➕",
+      null
+    ]
+  ],
+  "shapes-colours": [
+    [
+      "Duara",
+      "Mviringo kama mpira.",
+      "⭕",
+      "DUA-ra"
+    ],
+    [
+      "Mraba",
+      "Pande nne sawa.",
+      "🟦",
+      "MRA-ba"
+    ],
+    [
+      "Pembetatu",
+      "Pande tatu na pembe tatu.",
+      "🔺",
+      "pe-mbe-TA-tu"
+    ],
+    [
+      "Mstatili",
+      "Pande mbili ndefu na mbili fupi.",
+      "🟩",
+      "msta-TI-li"
+    ],
+    [
+      "Nyekundu",
+      "Rangi ya nyanya.",
+      "🔴",
+      "nye-KU-ndu"
+    ],
+    [
+      "Njano",
+      "Rangi ya jua.",
+      "🟡",
+      "NJA-no"
+    ]
+  ],
+  "story-time": [
+    [
+      "Simba Mdogo",
+      "Simba mdogo anajifunza kuwa shujaa.",
+      "🦁",
+      null
+    ],
+    [
+      "Amina Anaanza Shule",
+      "Siku ya kwanza ya Amina shuleni.",
+      "🎒",
+      null
+    ],
+    [
+      "Tembo Mpole",
+      "Tembo anamsaidia ndege mwenye kiu.",
+      "🐘",
+      null
+    ],
+    [
+      "Mvua, Mvua, Nyesha Tena",
+      "Wimbo kuhusu mvua nchini Kenya.",
+      "🌧️",
       null
     ]
   ]

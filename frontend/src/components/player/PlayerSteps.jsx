@@ -6,12 +6,9 @@ import PracticePaper from "../practice/PracticePaper";
 import LessonImage from "../ui/LessonImage";
 import { getItemImage } from "../../modules/images";
 
-export function DiscoverStep({ lesson, photo, speak, onNext }) {
+export function DiscoverStep({ lesson, photo, speak, onNext, t = () => "" }) {
   function hearIt() {
-    speak(
-      `${lesson.title}. ${lesson.description || "Let us look at the picture together."}`,
-      { rate: 0.8 }
-    );
+    speak(`${lesson.title}. ${lesson.description || t("player.discoverDefault")}`, { rate: 0.8 });
   }
 
   return (
@@ -28,25 +25,25 @@ export function DiscoverStep({ lesson, photo, speak, onNext }) {
 
       <div className="player-actions">
         <button type="button" className="secondary-btn" onClick={hearIt}>
-          <Volume2 size={16} aria-hidden="true" /> Hear it
+          <Volume2 size={16} aria-hidden="true" /> {t("player.hearIt")}
         </button>
         <button type="button" className="primary-btn" onClick={onNext}>
-          Let&apos;s listen <ArrowRight size={16} aria-hidden="true" />
+          {t("player.letsListen")} <ArrowRight size={16} aria-hidden="true" />
         </button>
       </div>
     </div>
   );
 }
 
-export function ListenStep({ items, speak, onNext }) {
+export function ListenStep({ items, speak, onNext, t = () => "" }) {
   const cards = items.slice(0, 9);
 
   return (
     <div className="step step-listen">
       <h2>
-        <Ear size={20} aria-hidden="true" /> Listen and repeat
+        <Ear size={20} aria-hidden="true" /> {t("player.listenTitle")}
       </h2>
-      <p className="step-copy">Tap a picture, hear the word, then say it after the voice.</p>
+      <p className="step-copy">{t("player.listenCopy")}</p>
 
       <div className="listen-grid">
         {cards.map((item) => {
@@ -67,7 +64,7 @@ export function ListenStep({ items, speak, onNext }) {
                 <button
                   type="button"
                   className="icon-btn"
-                  aria-label={`Hear ${label}`}
+                  aria-label={t("player.hear", { name: label })}
                   onClick={() => speak(label, { rate: 0.85 })}
                 >
                   <Play size={15} />
@@ -75,7 +72,7 @@ export function ListenStep({ items, speak, onNext }) {
                 <button
                   type="button"
                   className="icon-btn"
-                  aria-label={`Hear ${label} slowly`}
+                  aria-label={t("player.hearSlow", { name: label })}
                   onClick={() => speak(label, { rate: 0.55 })}
                 >
                   <RotateCcw size={15} />
@@ -88,14 +85,14 @@ export function ListenStep({ items, speak, onNext }) {
 
       <div className="player-actions">
         <button type="button" className="primary-btn" onClick={onNext}>
-          Now let&apos;s practise <ArrowRight size={16} aria-hidden="true" />
+          {t("player.practiseNext")} <ArrowRight size={16} aria-hidden="true" />
         </button>
       </div>
     </div>
   );
 }
 
-export function PractiseStep({ plan, speak, onAnswer, onNext }) {
+export function PractiseStep({ plan, speak, onAnswer, onNext, t = () => "" }) {
   const [guideIndex, setGuideIndex] = useState(0);
   const [quizDone, setQuizDone] = useState(false);
 
@@ -105,10 +102,17 @@ export function PractiseStep({ plan, speak, onAnswer, onNext }) {
 
     return (
       <div className="step step-practise">
-        <h2>Trace it with your finger</h2>
-        <p className="step-copy">Follow the faded guide, then try it once on your own.</p>
+        <h2>{t("player.traceTitle")}</h2>
+        <p className="step-copy">{t("player.traceCopy")}</p>
 
-        <PracticePaper guide={guide} caption={`${guide} · ${guideIndex + 1} of ${plan.traceGuides.length}`} />
+        <PracticePaper
+          guide={guide}
+          caption={t("player.traceCount", {
+            guide,
+            index: guideIndex + 1,
+            total: plan.traceGuides.length
+          })}
+        />
 
         <div className="player-actions">
           <button
@@ -116,10 +120,10 @@ export function PractiseStep({ plan, speak, onAnswer, onNext }) {
             className="secondary-btn"
             onClick={() => (isLast ? setGuideIndex(0) : setGuideIndex(guideIndex + 1))}
           >
-            {isLast ? "Start again" : "Next guide"}
+            {isLast ? t("player.startAgain") : t("player.nextGuide")}
           </button>
           <button type="button" className="primary-btn" onClick={onNext}>
-            I practised it <ArrowRight size={16} aria-hidden="true" />
+            {t("player.practised")} <ArrowRight size={16} aria-hidden="true" />
           </button>
         </div>
       </div>
@@ -128,17 +132,16 @@ export function PractiseStep({ plan, speak, onAnswer, onNext }) {
 
   return (
     <div className="step step-practise">
-      <h2>Practise</h2>
+      <h2>{t("player.practiseTitle")}</h2>
       <p className="step-copy">
-        {plan.pictureMode
-          ? "Look at the picture and choose the right name."
-          : "Find the one that matches."}
+        {plan.pictureMode ? t("player.picturePrompt") : t("player.matchPrompt")}
       </p>
 
       <AnswerGrid
         rounds={plan.practiseRounds}
         mode={plan.pictureMode ? "photo-to-name" : "text"}
         speak={speak}
+        t={t}
         onAnswer={(answer) => onAnswer({ ...answer, type: "match" })}
         onComplete={() => setQuizDone(true)}
       />
@@ -146,7 +149,7 @@ export function PractiseStep({ plan, speak, onAnswer, onNext }) {
       {quizDone && (
         <div className="player-actions">
           <button type="button" className="primary-btn" onClick={onNext}>
-            Ready for the challenge <ArrowRight size={16} aria-hidden="true" />
+            {t("player.readyChallenge")} <ArrowRight size={16} aria-hidden="true" />
           </button>
         </div>
       )}
@@ -154,20 +157,21 @@ export function PractiseStep({ plan, speak, onAnswer, onNext }) {
   );
 }
 
-export function ChallengeStep({ plan, speak, onAnswer, onNext }) {
+export function ChallengeStep({ plan, speak, onAnswer, onNext, t = () => "" }) {
   const [done, setDone] = useState(false);
 
   return (
     <div className="step step-challenge">
-      <h2>Challenge time</h2>
+      <h2>{t("player.challengeTitle")}</h2>
       <p className="step-copy">
-        {plan.pictureMode ? "Find the right picture." : "Find the right word."}
+        {plan.pictureMode ? t("player.findPicture") : t("player.findWord")}
       </p>
 
       <AnswerGrid
         rounds={plan.quizRounds}
         mode={plan.pictureMode ? "name-to-picture" : "text"}
         speak={speak}
+        t={t}
         onAnswer={(answer) => onAnswer({ ...answer, type: "quiz" })}
         onComplete={() => setDone(true)}
       />
@@ -175,7 +179,7 @@ export function ChallengeStep({ plan, speak, onAnswer, onNext }) {
       {done && (
         <div className="player-actions">
           <button type="button" className="primary-btn" onClick={onNext}>
-            See my stars <Star size={16} aria-hidden="true" />
+            {t("player.seeStars")} <Star size={16} aria-hidden="true" />
           </button>
         </div>
       )}
@@ -183,13 +187,12 @@ export function ChallengeStep({ plan, speak, onAnswer, onNext }) {
   );
 }
 
-export function CelebrateStep({ stars, correct, total, onFinish }) {
-  const message =
-    stars >= 3
-      ? "Excellent work! You know this lesson very well."
-      : stars === 2
-        ? "Great learning! One more round will make it perfect."
-        : "You finished the lesson. Every try makes you stronger.";
+export function CelebrateStep({ stars, correct, total, onFinish, t = () => "" }) {
+  const message = stars >= 3
+    ? t("player.excellent")
+    : stars === 2
+      ? t("player.great")
+      : t("player.finished");
 
   return (
     <div className="step step-celebrate">
@@ -205,13 +208,11 @@ export function CelebrateStep({ stars, correct, total, onFinish }) {
       </div>
 
       <h2>{message}</h2>
-      <p className="step-copy">
-        You answered {correct} of {total} questions correctly.
-      </p>
+      <p className="step-copy">{t("player.scoreLine", { correct, total })}</p>
 
       <div className="player-actions">
         <button type="button" className="primary-btn" onClick={() => onFinish(stars)}>
-          Save my stars
+          {t("player.saveStars")}
         </button>
       </div>
     </div>

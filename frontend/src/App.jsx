@@ -37,6 +37,7 @@ export default function App() {
   const [savingProgress, setSavingProgress] = useState(false);
   const [focusLessonId, setFocusLessonId] = useState(null);
   const [language, setLanguage] = useState(() => localStorage.getItem(LANGUAGE_KEY) || "en");
+  const t = getStrings(language);
 
   const activeModule = getModule(page);
   const { lessons, loading, error: lessonError } = useLessons(activeModule?.slug, Boolean(activeModule) && online);
@@ -79,11 +80,11 @@ export default function App() {
     const spoken = detail ? `${label}. ${detail}` : label;
     if (!speak(spoken, { language, ...options })) {
       setNotice({
-        message: "This device cannot play sounds. Please read the words together with an adult.",
+        message: t("notice.noSound"),
         tone: "warning"
       });
     }
-  }, [speak, language]);
+  }, [speak, language, t]);
 
   const handleLanguage = useCallback((next) => {
     setLanguage(next);
@@ -110,7 +111,10 @@ export default function App() {
         completed: true
       });
       setNotice({
-        message: `Wonderful work, ${student.name}! You earned ${stars} star${stars === 1 ? "" : "s"} ⭐`,
+        message: t(stars === 1 ? "notice.starsOne" : "notice.starsMany", {
+          name: student.name,
+          count: stars
+        }),
         tone: "success"
       });
       await loadSummary(student.id);
@@ -128,13 +132,13 @@ export default function App() {
         onRegister={register}
         registering={registering}
         error={registerError}
+        t={t}
       />
     );
   }
 
-  const pageLabel = NAV_ITEMS.find((item) => item.id === page)?.label || "Learning";
+  const pageLabel = t(`nav.${page}`) || NAV_ITEMS.find((item) => item.id === page)?.label || "Learning";
   const stars = summary?.stats?.stars ?? 0;
-  const t = getStrings(language);
 
   if (page === PARENT_PAGE) {
     return (
@@ -164,6 +168,7 @@ export default function App() {
           <ContentToolbar
             pageLabel={pageLabel}
             search={search}
+            t={t}
             onSearchChange={(value) => {
               setSearch(value);
               if (value.trim()) setPage(HOME_PAGE);
@@ -173,8 +178,7 @@ export default function App() {
           {checked && !online && (
             <div className="offline-banner" role="status">
               <WifiOff size={16} aria-hidden="true" />
-              The learning server is offline. Saved lessons still work, but progress cannot be
-              stored until JifunzeAI is restarted.
+              {t("notice.offline")}
             </div>
           )}
 
@@ -199,7 +203,7 @@ export default function App() {
             )}
 
             {page === AI_TEACHER_PAGE && (
-              <AITeacherPage onNavigate={handleNavigate} onSpeak={handleSpeak} />
+              <AITeacherPage onNavigate={handleNavigate} onSpeak={handleSpeak} t={t} />
             )}
 
             {activeModule && (
@@ -219,7 +223,7 @@ export default function App() {
             )}
           </ErrorBoundary>
 
-          <AppFooter />
+          <AppFooter t={t} />
         </main>
       </div>
     </div>

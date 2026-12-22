@@ -67,7 +67,7 @@ export default function LessonPlayer({ lesson, items, category, studentId, speak
     <section className="player" aria-label={`${lesson.title} lesson player`}>
       <header className="player-head">
         <div>
-          <span className="eyebrow">LESSON PLAYER</span>
+          <span className="eyebrow">{t("player.lessonPlayer")}</span>
           <h2>{lesson.title}</h2>
         </div>
 
@@ -82,7 +82,7 @@ export default function LessonPlayer({ lesson, items, category, studentId, speak
           ))}
         </div>
 
-        <button type="button" className="icon-btn" aria-label="Leave the lesson" onClick={onExit}>
+        <button type="button" className="icon-btn" aria-label={t("player.leave")} onClick={onExit}>
           <X size={18} />
         </button>
       </header>
@@ -94,17 +94,18 @@ export default function LessonPlayer({ lesson, items, category, studentId, speak
             photo={getLessonImage(lesson.slug)}
             speak={speak}
             onNext={next}
+            t={t}
           />
         )}
 
-        {step === "listen" && <ListenStep items={items} speak={speak} onNext={next} />}
+        {step === "listen" && <ListenStep items={items} speak={speak} onNext={next} t={t} />}
 
         {step === "practise" && (
-          <PractiseStep plan={plan} speak={speak} onAnswer={handleAnswer} onNext={next} />
+          <PractiseStep plan={plan} speak={speak} onAnswer={handleAnswer} onNext={next} t={t} />
         )}
 
         {step === "challenge" && (
-          <ChallengeStep plan={plan} speak={speak} onAnswer={handleAnswer} onNext={next} />
+          <ChallengeStep plan={plan} speak={speak} onAnswer={handleAnswer} onNext={next} t={t} />
         )}
 
         {step === "celebrate" && (
@@ -113,6 +114,7 @@ export default function LessonPlayer({ lesson, items, category, studentId, speak
             correct={score.correct}
             total={Math.max(score.answered, plan.totalQuestions)}
             onFinish={finish}
+            t={t}
           />
         )}
       </div>

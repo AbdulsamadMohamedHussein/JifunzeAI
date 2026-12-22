@@ -60,6 +60,7 @@ export const api = {
   parents: {
     status: () => request("/parents/status"),
     setPin: (pin) => request("/parents/pin", { method: "POST", body: { pin } }),
+    changePin: (currentPin, pin) => request("/parents/pin", { method: "PUT", body: { currentPin, pin } }),
     unlock: (pin) => request("/parents/unlock", { method: "POST", body: { pin } }),
     lock: (token) => request("/parents/lock", { method: "POST", token }),
     overview: (token) => request("/parents/overview", { token }),

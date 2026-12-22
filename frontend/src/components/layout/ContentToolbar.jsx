@@ -1,10 +1,10 @@
 import { ChevronRight, Search } from "lucide-react";
 
-export default function ContentToolbar({ pageLabel, search, onSearchChange }) {
+export default function ContentToolbar({ pageLabel, search, onSearchChange, t = () => "" }) {
   return (
     <div className="content-toolbar">
       <span className="breadcrumb">
-        Home <ChevronRight size={14} aria-hidden="true" /> {pageLabel}
+        {t("toolbar.home") || "Home"} <ChevronRight size={14} aria-hidden="true" /> {pageLabel}
       </span>
 
       <label className="search-box">
@@ -13,8 +13,8 @@ export default function ContentToolbar({ pageLabel, search, onSearchChange }) {
           type="search"
           value={search}
           onChange={(event) => onSearchChange(event.target.value)}
-          placeholder="Find a learning adventure..."
-          aria-label="Search learning areas"
+          placeholder={t("toolbar.search") || "Find a learning adventure..."}
+          aria-label={t("toolbar.searchLabel") || "Search learning areas"}
         />
       </label>
     </div>

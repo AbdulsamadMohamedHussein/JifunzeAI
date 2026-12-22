@@ -12,6 +12,7 @@
     "dev:desktop": "wait-on http://127.0.0.1:5173 http://127.0.0.1:5000/api/health && electron .",
     "dev": "concurrently -k -n SERVER,WEB,DESKTOP \"npm:dev:server\" \"npm:dev:web\" \"npm:dev:desktop\"",
     "build": "npm --prefix frontend run build",
+    "test": "npm --prefix backend test",
     "start:server": "npm --prefix backend start",
     "package": "npm run build && electron-builder",
     "package:dir": "npm run build && electron-builder --dir"

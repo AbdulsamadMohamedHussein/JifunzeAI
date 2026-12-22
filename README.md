@@ -60,9 +60,9 @@ Most learning apps for this age group are built for fast internet, a tablet and 
 | Practice paper with tracing guide (Writing, Maths) | ✅ canvas, finger / pen / mouse |
 | Stars, completion and learner summary | ✅ saved locally per learner |
 | Attempt-level records for parent reports | ✅ `learning_attempts` table |
-| Parent area with 4–6 digit PIN | ✅ scrypt hash, 30-minute session |
+| Parent area with 4–6 digit PIN | ✅ scrypt hash, 30-minute session, PIN change |
 | Per-child screen-time limit and safety toggles | ✅ saved in `parental_settings` |
-| English / Kiswahili switch | ✅ animal lessons translated, English fallback |
+| English / Kiswahili switch | ✅ all 29 lessons translated, English fallback |
 | Online / offline indicator | ✅ live health badge |
 | Kenya lessons → Google Maps | ✅ opens in the default browser |
 | Speaking to the AI teacher | 🚧 Phase 9 |
@@ -96,12 +96,15 @@ JifunzeAI/
 │  │  └─ styles/             tokens.css · app.css
 │  └─ public/images/         lessons/ · animals/ · items/   (offline photos)
 ├─ backend/                  Express 5 · node:sqlite
-│  └─ src/
-│     ├─ config/             env.js
-│     ├─ database/           connection · migrate · migrations · seed · content/*.json
-│     ├─ routes/ controllers/ services/ validators/ middleware/ utils/
-│     ├─ app.js              express app factory
-│     └─ server.js           migrations → seed → listen → graceful shutdown
+│  ├─ src/
+│  │  ├─ config/             env.js
+│  │  ├─ database/           connection · migrate · migrations · seed · content/*.json
+│  │  ├─ routes/ controllers/ services/ validators/ middleware/ utils/
+│  │  ├─ app.js              express app factory
+│  │  └─ server.js           migrations → seed → listen → graceful shutdown
+│  ├─ test/                  api.test.js · parent.test.js
+│  └─ testlib/               throwaway database + request helper
+├─ scripts/                  export-content.mjs · export-content-sw.mjs
 ├─ desktop/main.cjs          Electron window, API process, child-safety policy
 ├─ docs/                     DEVELOPMENT_PLAN.md · IMAGE_CREDITS.md · banners/
 └─ assets/                   brand assets
@@ -131,13 +134,16 @@ SQLite via Node's built-in `node:sqlite` — no native module, so packaging neve
 | `GET` | `/api/progress/:studentId` | Full progress history |
 | `POST` | `/api/attempts` | Record one answer inside the lesson player |
 | `GET` | `/api/parents/status` | Is a PIN set, is the area locked |
+| `POST` | `/api/parents/pin` | Create the parent PIN (first run only) |
+| `PUT` | `/api/parents/pin` | Change the PIN using the current one |
 | `POST` | `/api/parents/unlock` | Exchange the PIN for a session token |
+| `POST` | `/api/parents/lock` | Revoke the session token |
 | `GET` | `/api/parents/overview` | Per-child stars, accuracy, strengths, settings |
 | `PUT` | `/api/parents/settings/:studentId` | Save screen-time limit and safety toggles |
 
 Errors always answer `{ "error": { "message", "code" } }`; stack traces stay in the local log.
 
-**Parent session.** The PIN is stored as `scrypt$<salt>$<hash>` and compared in constant time. A correct PIN returns a 64-character token that the client keeps in memory and sends as `x-parent-token`; tokens expire after 30 minutes, die with the process, and are revoked by `POST /api/parents/lock`. Five wrong attempts lock the area for 60 seconds.
+**Parent session.** The PIN is stored as `scrypt$<salt>$<hash>` and compared in constant time. A correct PIN returns a 64-character token that the client keeps in memory and sends as `x-parent-token`; tokens expire after 30 minutes, die with the process, and are revoked by `POST /api/parents/lock`. Five wrong attempts lock the area for 60 seconds. Creating a PIN only works once — after that it must be changed with `PUT /api/parents/pin`, so a child cannot reset the gate.
 
 ## Quick start
 
@@ -170,6 +176,7 @@ Or one piece at a time:
 npm run dev:server     # API on http://127.0.0.1:5000
 npm run dev:web        # Browser UI on http://127.0.0.1:5173
 npm run dev:desktop    # Electron window
+npm test               # backend API and parent-PIN tests (throwaway database)
 ```
 
 ### Build the Windows app
@@ -208,7 +215,7 @@ Copy `backend/.env.example` to `backend/.env`:
 | 8 | Mathematics, shapes, colours, songs, games | ☐ |
 | 9 | AI tutor: voice, moderation, personalisation | ☐ |
 | 10 | Parent dashboard: reports, PIN, limits | ✅ |
-| 11 | Testing: unit, integration, desktop, child-safety | ☐ |
+| 11 | Testing: unit, integration, desktop, child-safety | ▶ 20 API/service tests |
 | 12 | Production: installer, documentation, QA | ☐ |
 
 Detailed notes, decisions and known gaps: **[docs/DEVELOPMENT_PLAN.md](docs/DEVELOPMENT_PLAN.md)**.

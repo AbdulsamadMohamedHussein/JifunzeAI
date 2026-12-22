@@ -236,16 +236,50 @@ Status legend: ✅ done · ▶ next · ☐ planned
   Kiswahili words to the same photographs. Untranslated lessons show a short
   notice instead of silently mixing languages.
 
-### Known gaps after Stage D
+### Stage E — Full Kiswahili coverage and PIN change (done)
 
-- Only the animals and wildlife lessons are translated; the remaining 27 lessons
-  still fall back to English.
-- Navigation, home cards and player steps are translated, but some longer
-  sentences and lesson descriptions are still English-only.
+- All 29 lessons are translated. `scripts/export-content-sw.mjs` now holds a
+  per-lesson translation table keyed by the English label, so a word that
+  appears in two lessons ("Lion" in Animals and in Wildlife) keeps the right
+  sentence in each place. A lesson is only written when every item is
+  translated; `seed.js` then upserts all 29 into `lesson_content`.
+- Kiswahili words get a syllable pronunciation guide (`NG'O-mbe`, `ki-TA-bu`,
+  `nye-KU-ndu`) with the stressed penultimate syllable in capitals, instead of
+  an English respelling that would teach the wrong sound.
+- `images.js` maps the Kiswahili labels (Tofaa, Ndizi, Karoti, Kiti, Gari …) to
+  the same bundled photographs, so picture lessons stay photographic in SW.
+- The interface table in `modules/i18n.js` now covers the home screen, lesson
+  pages, the five-step player, answer feedback, onboarding, the AI teacher,
+  sidebar, toolbar and footer. Values support placeholders:
+  `t("home.greeting", { greeting, name })`.
+- The parent area can change the PIN (`PUT /parents/pin` with the current PIN).
+  `POST /parents/pin` is first-run only and answers `409 PIN_ALREADY_SET`
+  afterwards, which closes a hole where anyone could have replaced the PIN.
+
+### Stage F — Automated tests and quality fixes (done)
+
+- `npm test` runs 20 tests with Node's built-in runner (`node --test`):
+  `backend/test/api.test.js` drives the real Express app for health, categories,
+  lessons, per-language content and fallback, learner creation, attempts, parent
+  authentication, settings validation and lock; `backend/test/parent.test.js`
+  covers PIN hashing, the five-attempt lockout, session revoke and the
+  "needs practice" rule.
+- Every run gets its own throwaway database (`DATA_DIR` in `backend/testlib`),
+  so tests can never touch real learning data. The API is reached over a local
+  socket, because some Windows machines run a proxy that intercepts `127.0.0.1`.
+- "Needs more practice" no longer lists an area at 90% or above, so a single
+  perfect answer can no longer appear as a weakness.
+
+### Known gaps after Stage F
+
+- Kiswahili lesson text is a first pass written in-house; a native-speaker
+  review before release would be honest and cheap.
+- The parent area itself stays English — it is the adult interface.
 - Some photographs are weak for teaching (the goat is photographed from behind).
-  A photography/illustration review is still outstanding.
-- "Needs more practice" can list an area at 100% when it is the only data point.
-- No automated tests yet; verification is manual plus short API checks.
+- A forgotten parent PIN can only be cleared by deleting the app data, which
+  also removes progress. A documented recovery flow is still missing.
+- Tests cover the API and the parent service; there are no component or
+  end-to-end tests yet.
 
 ### Known gaps to close later
 

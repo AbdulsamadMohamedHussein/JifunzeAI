@@ -13,9 +13,9 @@ import { useLessonContent } from "../hooks/useLessonContent";
 // Learning areas that need a blank writing sheet next to the lesson cards.
 const PRACTICE_SLUGS = new Set(["writing", "mathematics"]);
 
-const PRACTICE_CAPTIONS = {
-  writing: "Trace the guide, then write it again on your own.",
-  mathematics: "Write the number or the sum on your paper."
+const PRACTICE_CAPTION_KEYS = {
+  writing: "lesson.practiceWriting",
+  mathematics: "lesson.practiceMaths"
 };
 
 export default function LessonPage({
@@ -91,11 +91,11 @@ export default function LessonPage({
       {selectedLesson ? (
         <>
           <button type="button" className="back-btn" onClick={() => setSelectedLesson(null)}>
-            <ArrowLeft size={16} aria-hidden="true" /> Back to {module.name}
+            <ArrowLeft size={16} aria-hidden="true" /> {t("lesson.backTo", { name: module.name })}
           </button>
 
           <PageIntro
-            eyebrow="LET'S LEARN TOGETHER"
+            eyebrow={t("lesson.eyebrow")}
             title={`${selectedLesson.icon} ${selectedLesson.title}`}
             description={selectedLesson.description}
           />
@@ -112,30 +112,32 @@ export default function LessonPage({
           />
 
           <div className="lesson-meta">
-            <span className="meta-chip age">Ages {selectedLesson.ageMin}–{selectedLesson.ageMax}</span>
-            <span className="meta-chip">Level {selectedLesson.difficulty}</span>
-            <span className="meta-chip">{selectedLesson.durationMinutes} min</span>
+            <span className="meta-chip age">
+              {t("lesson.ages", { min: selectedLesson.ageMin, max: selectedLesson.ageMax })}
+            </span>
+            <span className="meta-chip">{t("lesson.levelChip", { level: selectedLesson.difficulty })}</span>
+            <span className="meta-chip">{t("lesson.minutes", { count: selectedLesson.durationMinutes })}</span>
             <span className={`meta-chip ${selectedLesson.isOfflineReady ? "offline" : "online"}`}>
               {selectedLesson.isOfflineReady
-                ? <><WifiOff size={13} aria-hidden="true" /> Works offline</>
-                : <><Wifi size={13} aria-hidden="true" /> Needs lesson download</>}
+                ? <><WifiOff size={13} aria-hidden="true" /> {t("lesson.offline")}</>
+                : <><Wifi size={13} aria-hidden="true" /> {t("lesson.needsDownload")}</>}
             </span>
             {mapLink && (
               <a className="meta-chip map-chip" href={mapLink.url} target="_blank" rel="noreferrer">
-                <MapPin size={13} aria-hidden="true" /> Open {mapLink.place} in Google Maps
+                <MapPin size={13} aria-hidden="true" /> {t("lesson.mapChip", { place: mapLink.place })}
               </a>
             )}
           </div>
 
           <button type="button" className="primary-btn start-btn" onClick={() => setPlaying(true)}>
-            <Play size={17} aria-hidden="true" /> {t("lesson.start") || "Start this lesson"}
+            <Play size={17} aria-hidden="true" /> {t("lesson.start")}
           </button>
 
           {showPractice && (
             <>
-              <div className="guide-row" role="group" aria-label="Choose what to practise">
+              <div className="guide-row" role="group" aria-label={t("lesson.chooseTrace")}>
                 <span className="guide-row-label">
-                  {module.slug === "mathematics" ? "Practise:" : "Trace:"}
+                  {module.slug === "mathematics" ? t("lesson.practise") : t("lesson.trace")}
                 </span>
                 {guides.map((guide, index) => (
                   <button
@@ -152,7 +154,7 @@ export default function LessonPage({
                 ))}
               </div>
 
-              <PracticePaper guide={activeGuide} caption={PRACTICE_CAPTIONS[module.slug]} />
+              <PracticePaper guide={activeGuide} caption={t(PRACTICE_CAPTION_KEYS[module.slug])} />
             </>
           )}
 
@@ -176,10 +178,7 @@ export default function LessonPage({
               </section>
             ))
           ) : (
-            <p className="empty-state">
-              The pictures and activities for this lesson arrive in the next development
-              phase. You can still listen to the lesson title.
-            </p>
+            <p className="empty-state">{t("lesson.empty")}</p>
           )}
 
           <button
@@ -189,32 +188,29 @@ export default function LessonPage({
             onClick={() => onComplete(selectedLesson)}
           >
             <Star size={17} aria-hidden="true" />
-            {completing
-              ? "Saving your star…"
-              : t("lesson.finish") || "I finished this lesson"}
+            {completing ? t("lesson.saving") : t("lesson.finish")}
           </button>
         </>
       ) : (
         <>
           <PageIntro
-            eyebrow="LET'S LEARN TOGETHER"
+            eyebrow={t("lesson.eyebrow")}
             title={`${module.name} ${module.emoji}`}
             description={module.description}
           />
 
           <div className="tip">
-            <Headphones size={16} aria-hidden="true" /> Tap a lesson to open it, then tap any
-            card to hear the word.
+            <Headphones size={16} aria-hidden="true" /> {t("lesson.tapTip")}
           </div>
 
-          {loading && <p className="empty-state">Loading lessons…</p>}
+          {loading && <p className="empty-state">{t("lesson.loading")}</p>}
 
           {!loading && error && (
             <p className="empty-state error" role="alert">{error}</p>
           )}
 
           {!loading && !error && lessons.length === 0 && (
-            <p className="empty-state">No lessons in this area yet.</p>
+            <p className="empty-state">{t("lesson.none")}</p>
           )}
 
           {!loading && !error && lessons.length > 0 && (
@@ -238,7 +234,11 @@ export default function LessonPage({
                   <h3>{lesson.title}</h3>
                   <p>{lesson.description}</p>
                   <span className="lesson-card-meta">
-                    Ages {lesson.ageMin}–{lesson.ageMax} · Level {lesson.difficulty}
+                    {t("lesson.cardMeta", {
+                      min: lesson.ageMin,
+                      max: lesson.ageMax,
+                      level: lesson.difficulty
+                    })}
                   </span>
                 </button>
               ))}
