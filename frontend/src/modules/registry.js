@@ -9,11 +9,13 @@ import {
   Calculator,
   Music,
   Home,
-  Bot
+  Bot,
+  Trophy
 } from "lucide-react";
 
 export const HOME_PAGE = "home";
 export const AI_TEACHER_PAGE = "ai-teacher";
+export const PROGRESS_PAGE = "progress";
 
 /**
  * Single source of truth for the learning areas shown in the sidebar,
@@ -107,6 +109,7 @@ export const MODULES = [
 export const NAV_ITEMS = [
   { id: HOME_PAGE, label: "Home", icon: Home },
   ...MODULES.map((module) => ({ id: module.slug, label: module.navLabel, icon: module.icon })),
+  { id: PROGRESS_PAGE, label: "My Progress", icon: Trophy },
   { id: AI_TEACHER_PAGE, label: "AI Teacher", icon: Bot }
 ];
 

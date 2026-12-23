@@ -1,4 +1,5 @@
 const studentService = require("../services/studentService");
+const badgeService = require("../services/badgeService");
 const { parseStudentInput } = require("../validators/studentValidator");
 const { requireRouteId } = require("../utils/validation");
 
@@ -22,4 +23,18 @@ function getStudentHome(req, res) {
   res.json(studentService.getStudentHome(id));
 }
 
-module.exports = { createStudent, getStudent, getStudentSummary, getStudentHome };
+function getStudentAchievements(req, res) {
+  const id = requireRouteId(req.params.id, { field: "Learner" });
+  studentService.getStudent(id);
+
+  const today = new Date().toLocaleDateString("en-CA");
+  res.json(badgeService.getAchievements(id, today));
+}
+
+module.exports = {
+  createStudent,
+  getStudent,
+  getStudentSummary,
+  getStudentHome,
+  getStudentAchievements
+};

@@ -56,6 +56,7 @@ export const api = {
   student: (id) => request(`/students/${id}`),
   studentSummary: (id) => request(`/students/${id}/summary`),
   studentHome: (id) => request(`/students/${id}/home`),
+  studentAchievements: (id) => request(`/students/${id}/achievements`),
   recordAttempt: (attempt) => request("/attempts", { method: "POST", body: attempt }),
   ai: {
     suggest: (payload) => request("/ai/suggest", { method: "POST", body: payload })

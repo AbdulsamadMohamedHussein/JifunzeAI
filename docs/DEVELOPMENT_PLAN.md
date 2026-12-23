@@ -301,6 +301,21 @@ Status legend: ✅ done · ▶ next · ☐ planned
   "Use soap and water for 20 seconds." — and shows the topic as a small
   uppercase heading.
 
+### Progress and badges (done)
+
+- `backend/src/services/badgeService.js` computes eight badges from progress the
+  app already stores: first lesson, five and ten lessons, ten stars, a perfect
+  lesson, a three-day streak, three learning areas, and three reading lessons.
+- Nothing is written to `student_rewards`, so a badge can never drift out of
+  date, and no migration was needed. A badge is `earned` when its measured value
+  reaches its target; the interface shows `3/5` instead of `7/5`.
+- `countStreak` counts consecutive days ending today **or yesterday**, so a child
+  who has not opened the app yet today does not lose yesterday's streak.
+- `GET /students/:id/achievements` returns the totals, every badge with its
+  progress, and the next badge worth chasing.
+- `ProgressPage` shows four stat tiles, the next badge, and a grid where earned
+  badges are coloured and locked ones show a progress bar.
+
 ### AI teacher (done)
 
 - `frontend/src/modules/teacher.js` holds four conversations — Greetings,

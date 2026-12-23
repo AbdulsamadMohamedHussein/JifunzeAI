@@ -64,6 +64,13 @@ JifunzeAI teaches reading, writing, speaking, good manners, Kenyan and world kno
 <tr>
 <td colspan="2" align="center"><sub><b>Kiswahili</b> — the whole interface and all 29 lessons, with English as a fallback</sub></td>
 </tr>
+<tr><td colspan="2">&nbsp;</td></tr>
+<tr>
+<td colspan="2"><img src="docs/screenshots/progress.jpg" alt="My progress: stars, lessons done, day streak and eight badges" /></td>
+</tr>
+<tr>
+<td colspan="2" align="center"><sub><b>My progress</b> — stars, streak and eight badges, all computed from what the child actually finished</sub></td>
+</tr>
 </table>
 
 </div>
@@ -99,6 +106,7 @@ Most learning apps for this age group are built for fast internet, a tablet and 
 | Online / offline indicator | ✅ live health badge |
 | Kenya lessons → Google Maps | ✅ opens in the default browser |
 | Speaking to the AI teacher | ✅ four scripted, offline conversations with voice |
+| Badges and progress | ✅ eight badges computed from real progress, plus a child-facing progress page and a parent one |
 
 ## The AI teacher
 

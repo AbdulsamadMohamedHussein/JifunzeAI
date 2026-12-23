@@ -12,10 +12,11 @@ import { useHomeSummary } from "./hooks/useHomeSummary";
 import { useLessons } from "./hooks/useLessons";
 import { useSpeech } from "./hooks/useSpeech";
 import { useStudent } from "./hooks/useStudent";
-import { AI_TEACHER_PAGE, HOME_PAGE, MODULES, NAV_ITEMS, getModule } from "./modules/registry";
+import { AI_TEACHER_PAGE, HOME_PAGE, MODULES, NAV_ITEMS, PROGRESS_PAGE, getModule } from "./modules/registry";
 import { getStrings } from "./modules/i18n";
 import AITeacherPage from "./pages/AITeacherPage";
 import HomePage from "./pages/HomePage";
+import ProgressPage from "./pages/ProgressPage";
 import LessonPage from "./pages/LessonPage";
 import OnboardingPage from "./pages/OnboardingPage";
 import ParentPage from "./pages/ParentPage";
@@ -198,6 +199,15 @@ export default function App() {
                 onNavigate={handleNavigate}
                 onSpeak={handleSpeak}
                 onContinue={(entry) => handleNavigate(entry.category, entry.lessonId)}
+                t={t}
+              />
+            )}
+
+            {page === PROGRESS_PAGE && (
+              <ProgressPage
+                student={student}
+                studentId={student.id}
+                onNavigate={handleNavigate}
                 t={t}
               />
             )}

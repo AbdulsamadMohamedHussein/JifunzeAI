@@ -19,6 +19,7 @@ router.post("/students", studentController.createStudent);
 router.get("/students/:id", studentController.getStudent);
 router.get("/students/:id/home", studentController.getStudentHome);
 router.get("/students/:id/summary", studentController.getStudentSummary);
+router.get("/students/:id/achievements", studentController.getStudentAchievements);
 
 router.post("/progress", progressController.recordProgress);
 router.get("/progress/:studentId", progressController.listProgress);
